@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-pbi-dark text-pbi-text font-sans;
+    margin: 0;
+    padding: 0;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-pbi-darker;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-pbi-border rounded;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-pbi-muted;
+  }
+}
+
+@layer components {
+  .code-block {
+    @apply bg-gray-900 rounded-lg p-4 font-mono text-sm text-green-300 overflow-x-auto whitespace-pre-wrap border border-pbi-border;
+  }
+  .card {
+    @apply bg-pbi-card rounded-xl border border-pbi-border p-6;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .btn-primary {
+    @apply bg-pbi-yellow text-gray-900 hover:bg-yellow-400 font-semibold px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-pbi-card border border-pbi-border text-pbi-text hover:bg-slate-700 font-medium px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2;
+  }
+  .btn-blue {
+    @apply bg-pbi-blue text-white hover:bg-blue-400 font-semibold px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-white mb-1;
+  }
+  .section-subtitle {
+    @apply text-pbi-muted text-sm mb-6;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-pbi-muted hover:text-white hover:bg-slate-800 transition-all duration-200 cursor-pointer text-sm font-medium;
+  }
+  .nav-item.active {
+    @apply bg-slate-800 text-pbi-yellow;
+  }
+  .step-item {
+    @apply flex gap-4 items-start;
+  }
+  .step-number {
+    @apply flex-shrink-0 w-8 h-8 rounded-full bg-pbi-yellow text-gray-900 flex items-center justify-center font-bold text-sm;
+  }
+}
+
+/* Syntax highlight overrides */
+.dax-keyword { color: #569cd6; }
+.dax-function { color: #dcdcaa; }
+.dax-string { color: #ce9178; }
+.dax-comment { color: #6a9955; }
+.dax-number { color: #b5cea8; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Table styles */
+.data-table {
+  @apply w-full text-sm;
+}
+.data-table th {
+  @apply text-left py-3 px-4 text-pbi-muted font-medium border-b border-pbi-border bg-pbi-darker;
+}
+.data-table td {
+  @apply py-2 px-4 border-b border-pbi-border/50 text-pbi-text;
+}
+.data-table tr:hover td {
+  @apply bg-slate-800/50;
+}
