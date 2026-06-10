@@ -1,0 +1,1300 @@
+export const daxFunctions = [
+  // ===== AGGREGATION =====
+  {
+    name: 'SUM',
+    category: 'Agregação',
+    syntax: 'SUM(<column>)',
+    description: 'Retorna a soma de todos os números em uma coluna.',
+    parameters: [{ name: 'column', desc: 'A coluna que contém os números a serem somados.' }],
+    examples: [
+      { code: 'Total Vendas = SUM(Vendas[Valor])', desc: 'Soma todos os valores da coluna Valor na tabela Vendas.' },
+      { code: 'Total Custo = SUM(Produtos[Custo])', desc: 'Soma todos os custos de produtos.' },
+    ],
+    notes: 'Ignora valores em branco e texto. Use SUMX para expressões mais complexas.',
+    steps: [
+      'Abra o Power BI Desktop',
+      'Selecione a tabela desejada no painel de Campos',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Total Vendas = SUM(Vendas[Valor])',
+      'Pressione Enter para confirmar',
+      'Arraste a medida para um visual de cartão ou tabela',
+    ],
+  },
+  {
+    name: 'SUMX',
+    category: 'Agregação',
+    syntax: 'SUMX(<table>, <expression>)',
+    description: 'Retorna a soma de uma expressão avaliada para cada linha em uma tabela.',
+    parameters: [
+      { name: 'table', desc: 'A tabela ou expressão de tabela.' },
+      { name: 'expression', desc: 'A expressão a ser avaliada para cada linha.' },
+    ],
+    examples: [
+      { code: 'Receita = SUMX(Vendas, Vendas[Quantidade] * Vendas[PrecoUnitario])', desc: 'Calcula receita multiplicando quantidade pelo preço para cada linha.' },
+      { code: 'Lucro Total = SUMX(Vendas, Vendas[Receita] - Vendas[Custo])', desc: 'Calcula lucro linha a linha.' },
+    ],
+    notes: 'Mais poderoso que SUM pois permite expressões por linha.',
+    steps: [
+      'Abra o Power BI Desktop',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite a fórmula SUMX com a tabela e expressão',
+      'Pressione Enter',
+      'Use a medida em um visual de tabela para verificar o cálculo',
+    ],
+  },
+  {
+    name: 'AVERAGE',
+    category: 'Agregação',
+    syntax: 'AVERAGE(<column>)',
+    description: 'Retorna a média aritmética de todos os números em uma coluna.',
+    parameters: [{ name: 'column', desc: 'A coluna que contém os números.' }],
+    examples: [
+      { code: 'Ticket Médio = AVERAGE(Vendas[Valor])', desc: 'Calcula o valor médio de venda.' },
+      { code: 'Nota Média = AVERAGE(Avaliações[Nota])', desc: 'Média das notas de avaliação.' },
+    ],
+    notes: 'Ignora valores em branco. Use AVERAGEX para expressões complexas.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Ticket Médio = AVERAGE(Vendas[Valor])',
+      'Pressione Enter',
+      'Adicione a medida a um visual de KPI ou cartão',
+    ],
+  },
+  {
+    name: 'AVERAGEX',
+    category: 'Agregação',
+    syntax: 'AVERAGEX(<table>, <expression>)',
+    description: 'Calcula a média de uma expressão avaliada sobre cada linha de uma tabela.',
+    parameters: [
+      { name: 'table', desc: 'A tabela ou expressão de tabela.' },
+      { name: 'expression', desc: 'Expressão numérica a ser avaliada.' },
+    ],
+    examples: [
+      { code: 'Margem Média = AVERAGEX(Vendas, DIVIDE(Vendas[Lucro], Vendas[Receita]))', desc: 'Calcula a margem média por linha de venda.' },
+    ],
+    notes: 'Use quando precisar de média de expressões calculadas.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite a fórmula AVERAGEX',
+      'Pressione Enter e teste em um visual',
+    ],
+  },
+  {
+    name: 'COUNT',
+    category: 'Agregação',
+    syntax: 'COUNT(<column>)',
+    description: 'Conta o número de células em uma coluna que contêm números.',
+    parameters: [{ name: 'column', desc: 'A coluna a ser contada.' }],
+    examples: [
+      { code: 'Qtd Transações = COUNT(Vendas[ID])', desc: 'Conta transações com ID numérico.' },
+    ],
+    notes: 'Conta apenas valores numéricos. Use COUNTA para texto.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Qtd Transações = COUNT(Vendas[ID])',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'COUNTA',
+    category: 'Agregação',
+    syntax: 'COUNTA(<column>)',
+    description: 'Conta o número de células em uma coluna que não estão vazias.',
+    parameters: [{ name: 'column', desc: 'A coluna a ser contada.' }],
+    examples: [
+      { code: 'Clientes Ativos = COUNTA(Clientes[Nome])', desc: 'Conta clientes com nome preenchido.' },
+    ],
+    notes: 'Conta texto, números, datas. Ignora apenas em branco.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Clientes Ativos = COUNTA(Clientes[Nome])',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'COUNTROWS',
+    category: 'Agregação',
+    syntax: 'COUNTROWS([<table>])',
+    description: 'Conta o número de linhas em uma tabela.',
+    parameters: [{ name: 'table', desc: 'A tabela ou expressão de tabela (opcional — usa tabela atual).' }],
+    examples: [
+      { code: 'Total Pedidos = COUNTROWS(Pedidos)', desc: 'Conta todas as linhas da tabela Pedidos.' },
+      { code: 'Pedidos Filtrados = COUNTROWS(FILTER(Pedidos, Pedidos[Status] = "Entregue"))', desc: 'Conta pedidos entregues.' },
+    ],
+    notes: 'Muito útil com FILTER para contagens condicionais.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Total Pedidos = COUNTROWS(Pedidos)',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'DISTINCTCOUNT',
+    category: 'Agregação',
+    syntax: 'DISTINCTCOUNT(<column>)',
+    description: 'Conta o número de valores distintos em uma coluna.',
+    parameters: [{ name: 'column', desc: 'A coluna a contar valores únicos.' }],
+    examples: [
+      { code: 'Clientes Únicos = DISTINCTCOUNT(Vendas[ClienteID])', desc: 'Conta clientes únicos que compraram.' },
+      { code: 'Produtos Vendidos = DISTINCTCOUNT(Vendas[ProdutoID])', desc: 'Conta produtos únicos vendidos.' },
+    ],
+    notes: 'Inclui um em branco se houver valores nulos. Use DISTINCTCOUNTNOBLANK para excluí-los.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Clientes Únicos = DISTINCTCOUNT(Vendas[ClienteID])',
+      'Pressione Enter',
+      'Adicione a um visual de cartão ou KPI',
+    ],
+  },
+  {
+    name: 'MIN',
+    category: 'Agregação',
+    syntax: 'MIN(<column>) ou MIN(<scalar1>, <scalar2>)',
+    description: 'Retorna o menor valor em uma coluna ou entre dois escalares.',
+    parameters: [{ name: 'column', desc: 'A coluna de valores numéricos, textuais ou de data.' }],
+    examples: [
+      { code: 'Menor Venda = MIN(Vendas[Valor])', desc: 'Retorna o menor valor de venda.' },
+      { code: 'Primeira Data = MIN(Calendario[Data])', desc: 'Retorna a data mais antiga.' },
+    ],
+    notes: 'Funciona com números, texto e datas.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Digite: Menor Venda = MIN(Vendas[Valor])', 'Pressione Enter'],
+  },
+  {
+    name: 'MAX',
+    category: 'Agregação',
+    syntax: 'MAX(<column>) ou MAX(<scalar1>, <scalar2>)',
+    description: 'Retorna o maior valor em uma coluna ou entre dois escalares.',
+    parameters: [{ name: 'column', desc: 'A coluna de valores.' }],
+    examples: [
+      { code: 'Maior Venda = MAX(Vendas[Valor])', desc: 'Retorna o maior valor de venda.' },
+      { code: 'Última Data = MAX(Calendario[Data])', desc: 'Retorna a data mais recente.' },
+    ],
+    notes: 'Funciona com números, texto e datas.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Digite: Maior Venda = MAX(Vendas[Valor])', 'Pressione Enter'],
+  },
+  {
+    name: 'MINX',
+    category: 'Agregação',
+    syntax: 'MINX(<table>, <expression>)',
+    description: 'Retorna o menor valor de uma expressão avaliada para cada linha de uma tabela.',
+    parameters: [
+      { name: 'table', desc: 'A tabela.' },
+      { name: 'expression', desc: 'Expressão a ser avaliada.' },
+    ],
+    examples: [{ code: 'Menor Margem = MINX(Produtos, DIVIDE(Produtos[Lucro], Produtos[Receita]))', desc: 'Menor margem entre todos os produtos.' }],
+    notes: 'Análogo ao SUMX, mas retorna o mínimo.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Digite a fórmula MINX', 'Pressione Enter'],
+  },
+  {
+    name: 'MAXX',
+    category: 'Agregação',
+    syntax: 'MAXX(<table>, <expression>)',
+    description: 'Retorna o maior valor de uma expressão avaliada para cada linha de uma tabela.',
+    parameters: [
+      { name: 'table', desc: 'A tabela.' },
+      { name: 'expression', desc: 'Expressão a ser avaliada.' },
+    ],
+    examples: [{ code: 'Maior Margem = MAXX(Produtos, DIVIDE(Produtos[Lucro], Produtos[Receita]))', desc: 'Maior margem entre todos os produtos.' }],
+    notes: 'Análogo ao SUMX, mas retorna o máximo.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Digite a fórmula MAXX', 'Pressione Enter'],
+  },
+
+  // ===== FILTER =====
+  {
+    name: 'CALCULATE',
+    category: 'Filtro',
+    syntax: 'CALCULATE(<expression>[, <filter1>[, <filter2>[, ...]]])',
+    description: 'Avalia uma expressão em um contexto de filtro modificado. É a função mais importante do DAX.',
+    parameters: [
+      { name: 'expression', desc: 'A expressão a ser avaliada.' },
+      { name: 'filter1, filter2...', desc: 'Filtros booleanos ou expressões de tabela que modificam o contexto.' },
+    ],
+    examples: [
+      { code: 'Vendas SP = CALCULATE(SUM(Vendas[Valor]), Vendas[Estado] = "SP")', desc: 'Soma das vendas apenas do estado SP.' },
+      { code: 'Vendas Online = CALCULATE([Total Vendas], Canal[Tipo] = "Online")', desc: 'Total de vendas online.' },
+      { code: 'Vendas Exceto SP = CALCULATE([Total Vendas], NOT Vendas[Estado] = "SP")', desc: 'Total de vendas excluindo SP.' },
+    ],
+    notes: 'CALCULATE é o núcleo do DAX. Pode modificar qualquer filtro do contexto.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas SP = CALCULATE(SUM(Vendas[Valor]), Vendas[Estado] = "SP")',
+      'Pressione Enter',
+      'Teste adicionando a medida em uma tabela junto com a dimensão Estado',
+    ],
+  },
+  {
+    name: 'FILTER',
+    category: 'Filtro',
+    syntax: 'FILTER(<table>, <filter>)',
+    description: 'Retorna uma tabela que representa um subconjunto de outra tabela ou expressão.',
+    parameters: [
+      { name: 'table', desc: 'A tabela a ser filtrada.' },
+      { name: 'filter', desc: 'Expressão booleana que define o filtro.' },
+    ],
+    examples: [
+      { code: 'Vendas Acima1000 = CALCULATE(COUNTROWS(Vendas), FILTER(Vendas, Vendas[Valor] > 1000))', desc: 'Conta vendas acima de R$1000.' },
+      { code: 'Clientes Premium = FILTER(Clientes, Clientes[TotalCompras] > 10000)', desc: 'Tabela de clientes premium.' },
+    ],
+    notes: 'FILTER retorna uma tabela e geralmente é usado dentro de CALCULATE ou outras funções iteradoras.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Combine FILTER com CALCULATE ou COUNTROWS',
+      'Use a medida em um visual de tabela para verificar',
+    ],
+  },
+  {
+    name: 'ALL',
+    category: 'Filtro',
+    syntax: 'ALL([<table> | <column>[, <column>[, ...]]])',
+    description: 'Remove todos os filtros de uma tabela ou coluna, retornando todos os valores.',
+    parameters: [{ name: 'table/column', desc: 'A tabela ou coluna da qual remover filtros (opcional).' }],
+    examples: [
+      { code: '% do Total = DIVIDE([Total Vendas], CALCULATE([Total Vendas], ALL(Vendas)))', desc: 'Percentual de cada categoria em relação ao total geral.' },
+      { code: 'Vendas Totais Sem Filtro = CALCULATE([Total Vendas], ALL(Clientes))', desc: 'Total de vendas ignorando filtros de cliente.' },
+    ],
+    notes: 'Muito usado para cálculos de percentual e comparações com o total geral.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Use ALL dentro de CALCULATE para remover filtros específicos',
+      'Pressione Enter e teste em uma matriz',
+    ],
+  },
+  {
+    name: 'ALLEXCEPT',
+    category: 'Filtro',
+    syntax: 'ALLEXCEPT(<table>, <column>[, <column>[, ...]])',
+    description: 'Remove todos os filtros de uma tabela, exceto os filtros das colunas especificadas.',
+    parameters: [
+      { name: 'table', desc: 'A tabela da qual remover filtros.' },
+      { name: 'column', desc: 'Colunas a preservar os filtros.' },
+    ],
+    examples: [
+      { code: '% na Categoria = DIVIDE([Total Vendas], CALCULATE([Total Vendas], ALLEXCEPT(Produtos, Produtos[Categoria])))', desc: 'Percentual dentro da categoria, sem ser afetado por outros filtros.' },
+    ],
+    notes: 'Útil para criar percentuais dentro de grupos.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite a fórmula com ALLEXCEPT',
+      'Teste em uma matriz com a dimensão de categoria',
+    ],
+  },
+  {
+    name: 'ALLSELECTED',
+    category: 'Filtro',
+    syntax: 'ALLSELECTED([<table> | <column>[, <column>...]])',
+    description: 'Remove filtros de contexto de linha e coluna, mas preserva filtros de segmentação e visuais externos.',
+    parameters: [{ name: 'table/column', desc: 'Tabela ou coluna (opcional).' }],
+    examples: [
+      { code: '% do Selecionado = DIVIDE([Total Vendas], CALCULATE([Total Vendas], ALLSELECTED()))', desc: 'Percentual em relação ao total visível no contexto selecionado.' },
+    ],
+    notes: 'Diferente de ALL, respeita filtros aplicados por segmentadores.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Use ALLSELECTED dentro de CALCULATE',
+      'Adicione um segmentador para ver o comportamento',
+    ],
+  },
+  {
+    name: 'RELATED',
+    category: 'Filtro',
+    syntax: 'RELATED(<column>)',
+    description: 'Retorna um valor relacionado de outra tabela através do relacionamento.',
+    parameters: [{ name: 'column', desc: 'A coluna da tabela relacionada.' }],
+    examples: [
+      { code: 'Categoria = RELATED(Categorias[Nome])', desc: 'Traz a categoria do produto de uma tabela relacionada.' },
+      { code: 'Preco = RELATED(Produtos[PrecoUnitario])', desc: 'Traz o preço unitário da tabela Produtos para a tabela Vendas.' },
+    ],
+    notes: 'Só funciona no lado "muitos" do relacionamento (1:N). Para o lado oposto use RELATEDTABLE.',
+    steps: [
+      'Em uma coluna calculada (não medida), use RELATED',
+      'Clique com botão direito na tabela > "Nova Coluna"',
+      'Digite: Categoria = RELATED(Categorias[Nome])',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'RELATEDTABLE',
+    category: 'Filtro',
+    syntax: 'RELATEDTABLE(<tableName>)',
+    description: 'Retorna uma tabela com todas as linhas relacionadas à linha atual.',
+    parameters: [{ name: 'tableName', desc: 'A tabela relacionada a ser retornada.' }],
+    examples: [
+      { code: 'Qtd Pedidos Cliente = COUNTROWS(RELATEDTABLE(Pedidos))', desc: 'Conta quantos pedidos cada cliente tem.' },
+    ],
+    notes: 'Usado no lado "um" do relacionamento (1:N) em colunas calculadas.',
+    steps: [
+      'Clique com botão direito na tabela de dimensão > "Nova Coluna"',
+      'Digite: Qtd Pedidos = COUNTROWS(RELATEDTABLE(Pedidos))',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'KEEPFILTERS',
+    category: 'Filtro',
+    syntax: 'KEEPFILTERS(<expression>)',
+    description: 'Modifica como os filtros são aplicados quando se avalia uma função CALCULATE.',
+    parameters: [{ name: 'expression', desc: 'Filtro ou expressão a ser mantida em conjunto com filtros existentes.' }],
+    examples: [
+      { code: 'Vendas SP Estrito = CALCULATE([Total Vendas], KEEPFILTERS(Vendas[Estado] = "SP"))', desc: 'Vendas de SP mantendo outros filtros ativos.' },
+    ],
+    notes: 'Sem KEEPFILTERS, CALCULATE sobrescreve filtros. Com KEEPFILTERS, os filtros se intersectam.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Use KEEPFILTERS dentro de CALCULATE',
+      'Pressione Enter',
+    ],
+  },
+
+  // ===== TIME INTELLIGENCE =====
+  {
+    name: 'TOTALYTD',
+    category: 'Inteligência de Tempo',
+    syntax: 'TOTALYTD(<expression>, <dates>[, <filter>][, <year_end_date>])',
+    description: 'Avalia o valor acumulado no ano até a data especificada.',
+    parameters: [
+      { name: 'expression', desc: 'A expressão a ser avaliada (medida).' },
+      { name: 'dates', desc: 'Coluna de datas.' },
+      { name: 'filter', desc: 'Filtro opcional.' },
+      { name: 'year_end_date', desc: 'Data de fim do ano (padrão: 31/12).' },
+    ],
+    examples: [
+      { code: 'Vendas YTD = TOTALYTD([Total Vendas], Calendario[Data])', desc: 'Acumulado de vendas no ano corrente.' },
+      { code: 'Vendas YTD Fiscal = TOTALYTD([Total Vendas], Calendario[Data], "06/30")', desc: 'Acumulado no ano fiscal terminando em junho.' },
+    ],
+    notes: 'Requer uma tabela de datas marcada como "Tabela de Datas" no modelo.',
+    steps: [
+      'Certifique-se de ter uma tabela Calendário no modelo',
+      'Marque a tabela como "Tabela de Datas" (Modelagem > Marcar como Tabela de Datas)',
+      'Crie um relacionamento entre a tabela de datas e sua tabela fato',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas YTD = TOTALYTD([Total Vendas], Calendario[Data])',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'TOTALQTD',
+    category: 'Inteligência de Tempo',
+    syntax: 'TOTALQTD(<expression>, <dates>[, <filter>])',
+    description: 'Avalia o valor acumulado no trimestre até a data.',
+    parameters: [
+      { name: 'expression', desc: 'A medida a avaliar.' },
+      { name: 'dates', desc: 'Coluna de datas.' },
+    ],
+    examples: [{ code: 'Vendas QTD = TOTALQTD([Total Vendas], Calendario[Data])', desc: 'Acumulado de vendas no trimestre atual.' }],
+    notes: 'Requer tabela de datas marcada.',
+    steps: [
+      'Certifique-se de ter tabela Calendário marcada como "Tabela de Datas"',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas QTD = TOTALQTD([Total Vendas], Calendario[Data])',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'TOTALMTD',
+    category: 'Inteligência de Tempo',
+    syntax: 'TOTALMTD(<expression>, <dates>[, <filter>])',
+    description: 'Avalia o valor acumulado no mês até a data.',
+    parameters: [
+      { name: 'expression', desc: 'A medida a avaliar.' },
+      { name: 'dates', desc: 'Coluna de datas.' },
+    ],
+    examples: [{ code: 'Vendas MTD = TOTALMTD([Total Vendas], Calendario[Data])', desc: 'Acumulado de vendas no mês atual.' }],
+    notes: 'Requer tabela de datas marcada.',
+    steps: [
+      'Certifique-se de ter tabela Calendário marcada como "Tabela de Datas"',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas MTD = TOTALMTD([Total Vendas], Calendario[Data])',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'SAMEPERIODLASTYEAR',
+    category: 'Inteligência de Tempo',
+    syntax: 'SAMEPERIODLASTYEAR(<dates>)',
+    description: 'Retorna um conjunto de datas do mesmo período do ano anterior.',
+    parameters: [{ name: 'dates', desc: 'Coluna de datas.' }],
+    examples: [
+      { code: 'Vendas Ano Anterior = CALCULATE([Total Vendas], SAMEPERIODLASTYEAR(Calendario[Data]))', desc: 'Vendas do mesmo período do ano passado.' },
+    ],
+    notes: 'Requer tabela de datas marcada. Use para comparações YoY.',
+    steps: [
+      'Certifique-se de ter tabela Calendário',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas LY = CALCULATE([Total Vendas], SAMEPERIODLASTYEAR(Calendario[Data]))',
+      'Pressione Enter',
+      'Crie também: Crescimento YoY = DIVIDE([Total Vendas] - [Vendas LY], [Vendas LY])',
+    ],
+  },
+  {
+    name: 'DATEADD',
+    category: 'Inteligência de Tempo',
+    syntax: 'DATEADD(<dates>, <number_of_intervals>, <interval>)',
+    description: 'Retorna uma tabela de datas deslocada em um número de intervalos a partir do período atual.',
+    parameters: [
+      { name: 'dates', desc: 'Coluna de datas.' },
+      { name: 'number_of_intervals', desc: 'Número de intervalos a adicionar (pode ser negativo).' },
+      { name: 'interval', desc: 'DAY, MONTH, QUARTER ou YEAR.' },
+    ],
+    examples: [
+      { code: 'Vendas M-1 = CALCULATE([Total Vendas], DATEADD(Calendario[Data], -1, MONTH))', desc: 'Vendas do mês anterior.' },
+      { code: 'Vendas Ano Passado = CALCULATE([Total Vendas], DATEADD(Calendario[Data], -1, YEAR))', desc: 'Vendas de um ano atrás.' },
+    ],
+    notes: 'Mais flexível que SAMEPERIODLASTYEAR — permite deslocamentos customizados.',
+    steps: [
+      'Certifique-se de ter tabela Calendário',
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite a fórmula DATEADD com o intervalo desejado',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'DATESYTD',
+    category: 'Inteligência de Tempo',
+    syntax: 'DATESYTD(<dates>[, <year_end_date>])',
+    description: 'Retorna um conjunto de datas do início do ano até a data atual.',
+    parameters: [
+      { name: 'dates', desc: 'Coluna de datas.' },
+      { name: 'year_end_date', desc: 'Data de fim do ano fiscal (opcional).' },
+    ],
+    examples: [
+      { code: 'Vendas YTD = CALCULATE([Total Vendas], DATESYTD(Calendario[Data]))', desc: 'Alternativa ao TOTALYTD.' },
+    ],
+    notes: 'Equivalente a TOTALYTD mas retorna um conjunto de datas (tabela).',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Use DATESYTD dentro de CALCULATE',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'PREVIOUSMONTH',
+    category: 'Inteligência de Tempo',
+    syntax: 'PREVIOUSMONTH(<dates>)',
+    description: 'Retorna um conjunto de datas do mês anterior.',
+    parameters: [{ name: 'dates', desc: 'Coluna de datas.' }],
+    examples: [
+      { code: 'Vendas Mês Ant = CALCULATE([Total Vendas], PREVIOUSMONTH(Calendario[Data]))', desc: 'Vendas do mês anterior completo.' },
+    ],
+    notes: 'Retorna o mês anterior completo, não apenas os dias correspondentes.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas Mês Ant = CALCULATE([Total Vendas], PREVIOUSMONTH(Calendario[Data]))',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'PREVIOUSYEAR',
+    category: 'Inteligência de Tempo',
+    syntax: 'PREVIOUSYEAR(<dates>[, <year_end_date>])',
+    description: 'Retorna um conjunto de datas do ano anterior.',
+    parameters: [{ name: 'dates', desc: 'Coluna de datas.' }],
+    examples: [
+      { code: 'Vendas Ano Ant = CALCULATE([Total Vendas], PREVIOUSYEAR(Calendario[Data]))', desc: 'Vendas do ano anterior completo.' },
+    ],
+    notes: 'Diferente de SAMEPERIODLASTYEAR — retorna o ano inteiro anterior.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite: Vendas Ano Ant = CALCULATE([Total Vendas], PREVIOUSYEAR(Calendario[Data]))',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'DATESBETWEEN',
+    category: 'Inteligência de Tempo',
+    syntax: 'DATESBETWEEN(<dates>, <start_date>, <end_date>)',
+    description: 'Retorna datas entre dois valores de data especificados.',
+    parameters: [
+      { name: 'dates', desc: 'Coluna de datas.' },
+      { name: 'start_date', desc: 'Data de início.' },
+      { name: 'end_date', desc: 'Data de fim.' },
+    ],
+    examples: [
+      { code: 'Vendas Q1 = CALCULATE([Total Vendas], DATESBETWEEN(Calendario[Data], DATE(2024,1,1), DATE(2024,3,31)))', desc: 'Vendas do primeiro trimestre de 2024.' },
+    ],
+    notes: 'Útil para períodos fixos ou customizados.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Use DATESBETWEEN com datas fixas ou variáveis',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'LASTDATE',
+    category: 'Inteligência de Tempo',
+    syntax: 'LASTDATE(<dates>)',
+    description: 'Retorna a última data no contexto atual.',
+    parameters: [{ name: 'dates', desc: 'Coluna de datas.' }],
+    examples: [
+      { code: 'Saldo Final = CALCULATE([Saldo], LASTDATE(Calendario[Data]))', desc: 'Saldo na última data do período selecionado.' },
+    ],
+    notes: 'Muito usado para saldos de balanço e métricas de snapshot.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Use LASTDATE dentro de CALCULATE para métricas de posição',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'FIRSTDATE',
+    category: 'Inteligência de Tempo',
+    syntax: 'FIRSTDATE(<dates>)',
+    description: 'Retorna a primeira data no contexto atual.',
+    parameters: [{ name: 'dates', desc: 'Coluna de datas.' }],
+    examples: [
+      { code: 'Saldo Inicial = CALCULATE([Saldo], FIRSTDATE(Calendario[Data]))', desc: 'Saldo na primeira data do período.' },
+    ],
+    notes: 'Complementar ao LASTDATE.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Use FIRSTDATE dentro de CALCULATE', 'Pressione Enter'],
+  },
+
+  // ===== LOGICAL =====
+  {
+    name: 'IF',
+    category: 'Lógica',
+    syntax: 'IF(<logical_test>, <value_if_true>[, <value_if_false>])',
+    description: 'Verifica uma condição e retorna um valor se verdadeiro, outro se falso.',
+    parameters: [
+      { name: 'logical_test', desc: 'Expressão booleana a ser avaliada.' },
+      { name: 'value_if_true', desc: 'Valor retornado se a condição for verdadeira.' },
+      { name: 'value_if_false', desc: 'Valor retornado se a condição for falsa (padrão: BLANK).' },
+    ],
+    examples: [
+      { code: 'Status = IF([Total Vendas] > 1000, "Acima da Meta", "Abaixo da Meta")', desc: 'Classifica vendas em relação à meta.' },
+      { code: 'Margem% = IF([Total Receita] = 0, BLANK(), [Total Lucro] / [Total Receita])', desc: 'Evita divisão por zero.' },
+    ],
+    notes: 'Aninhe IFs com cuidado — prefira SWITCH para múltiplas condições.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida" ou "Nova Coluna"',
+      'Use IF para condições simples',
+      'Pressione Enter',
+      'Para múltiplas condições, use SWITCH ao invés de IFs aninhados',
+    ],
+  },
+  {
+    name: 'SWITCH',
+    category: 'Lógica',
+    syntax: 'SWITCH(<expression>, <value1>, <result1>[, <value2>, <result2>...][, <else>])',
+    description: 'Avalia uma expressão contra uma lista de valores e retorna o resultado correspondente.',
+    parameters: [
+      { name: 'expression', desc: 'A expressão a ser avaliada.' },
+      { name: 'value, result', desc: 'Pares de valor e resultado.' },
+      { name: 'else', desc: 'Resultado padrão se nenhum valor corresponder.' },
+    ],
+    examples: [
+      { code: 'Trimestre = SWITCH(MONTH([Data]), 1,"Q1", 2,"Q1", 3,"Q1", 4,"Q2", 5,"Q2", 6,"Q2", 7,"Q3", 8,"Q3", 9,"Q3", "Q4")', desc: 'Classifica meses em trimestres.' },
+      { code: 'Faixa = SWITCH(TRUE(), [Vendas] < 1000, "Baixo", [Vendas] < 5000, "Médio", "Alto")', desc: 'Usa SWITCH(TRUE()) para condições complexas.' },
+    ],
+    notes: 'SWITCH(TRUE(),...) é equivalente a IFs aninhados mas mais legível.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida" ou "Nova Coluna"',
+      'Use SWITCH para múltiplas condições',
+      'Pressione Enter',
+    ],
+  },
+  {
+    name: 'AND',
+    category: 'Lógica',
+    syntax: 'AND(<logical1>, <logical2>)',
+    description: 'Verifica se dois argumentos são verdadeiros e retorna TRUE se ambos forem.',
+    parameters: [
+      { name: 'logical1', desc: 'Primeiro argumento booleano.' },
+      { name: 'logical2', desc: 'Segundo argumento booleano.' },
+    ],
+    examples: [
+      { code: 'Venda Premium = IF(AND([Valor] > 1000, [Desconto] = 0), "Premium", "Normal")', desc: 'Identifica vendas premium sem desconto.' },
+    ],
+    notes: 'Pode usar o operador && ao invés de AND para mais de 2 condições.',
+    steps: ['Clique em "Nova Medida" ou "Nova Coluna"', 'Use AND ou && para combinar condições', 'Pressione Enter'],
+  },
+  {
+    name: 'OR',
+    category: 'Lógica',
+    syntax: 'OR(<logical1>, <logical2>)',
+    description: 'Verifica se um dos argumentos é verdadeiro.',
+    parameters: [
+      { name: 'logical1', desc: 'Primeiro argumento booleano.' },
+      { name: 'logical2', desc: 'Segundo argumento booleano.' },
+    ],
+    examples: [
+      { code: 'Regiao Norte = IF(OR([Estado] = "AM", [Estado] = "PA"), "Norte", "Outros")', desc: 'Identifica estados da região norte.' },
+    ],
+    notes: 'Use || como operador alternativo.',
+    steps: ['Clique em "Nova Medida" ou "Nova Coluna"', 'Use OR ou || para combinar condições', 'Pressione Enter'],
+  },
+  {
+    name: 'NOT',
+    category: 'Lógica',
+    syntax: 'NOT(<logical>)',
+    description: 'Inverte o valor booleano do argumento.',
+    parameters: [{ name: 'logical', desc: 'A expressão booleana a inverter.' }],
+    examples: [
+      { code: 'Não Cancelado = NOT([Status] = "Cancelado")', desc: 'Verifica se o status NÃO é cancelado.' },
+    ],
+    notes: 'Use ! como operador alternativo.',
+    steps: ['Use NOT para inverter condições em colunas calculadas ou medidas.'],
+  },
+  {
+    name: 'IFERROR',
+    category: 'Lógica',
+    syntax: 'IFERROR(<value>, <value_if_error>)',
+    description: 'Retorna value_if_error se a expressão resultar em erro.',
+    parameters: [
+      { name: 'value', desc: 'A expressão a avaliar.' },
+      { name: 'value_if_error', desc: 'Valor retornado em caso de erro.' },
+    ],
+    examples: [
+      { code: 'Margem Segura = IFERROR(DIVIDE([Lucro],[Receita]), 0)', desc: 'Retorna 0 se houver divisão por zero.' },
+    ],
+    notes: 'Use DIVIDE com terceiro parâmetro ao invés de IFERROR para divisões.',
+    steps: ['Use IFERROR para proteger expressões que podem gerar erros.'],
+  },
+  {
+    name: 'ISBLANK',
+    category: 'Lógica',
+    syntax: 'ISBLANK(<value>)',
+    description: 'Verifica se um valor é em branco e retorna TRUE ou FALSE.',
+    parameters: [{ name: 'value', desc: 'O valor a verificar.' }],
+    examples: [
+      { code: 'Tem Custo = IF(ISBLANK([Custo]), "Sem Custo", "Com Custo")', desc: 'Verifica se o custo está preenchido.' },
+    ],
+    notes: 'Retorna TRUE para BLANK() ou NULL.',
+    steps: ['Use ISBLANK em colunas calculadas para verificar valores ausentes.'],
+  },
+
+  // ===== TEXT =====
+  {
+    name: 'CONCATENATE',
+    category: 'Texto',
+    syntax: 'CONCATENATE(<text1>, <text2>)',
+    description: 'Une dois textos em uma única cadeia de texto.',
+    parameters: [
+      { name: 'text1', desc: 'Primeiro texto.' },
+      { name: 'text2', desc: 'Segundo texto.' },
+    ],
+    examples: [
+      { code: 'Nome Completo = CONCATENATE(Clientes[Nome], CONCATENATE(" ", Clientes[Sobrenome]))', desc: 'Une nome e sobrenome.' },
+    ],
+    notes: 'Use o operador & para concatenar múltiplos textos de forma mais simples.',
+    steps: ['Crie uma coluna calculada', 'Use CONCATENATE ou & para unir textos', 'Pressione Enter'],
+  },
+  {
+    name: 'LEFT',
+    category: 'Texto',
+    syntax: 'LEFT(<text>, <num_chars>)',
+    description: 'Retorna os primeiros N caracteres de uma string.',
+    parameters: [
+      { name: 'text', desc: 'A string de texto.' },
+      { name: 'num_chars', desc: 'Número de caracteres a retornar.' },
+    ],
+    examples: [
+      { code: 'Sigla Estado = LEFT(Enderecos[Estado], 2)', desc: 'Extrai os 2 primeiros caracteres do estado.' },
+    ],
+    notes: 'Útil para extrair prefixos, siglas ou partes de códigos.',
+    steps: ['Crie uma coluna calculada', 'Use LEFT para extrair o início do texto', 'Pressione Enter'],
+  },
+  {
+    name: 'RIGHT',
+    category: 'Texto',
+    syntax: 'RIGHT(<text>, <num_chars>)',
+    description: 'Retorna os últimos N caracteres de uma string.',
+    parameters: [
+      { name: 'text', desc: 'A string de texto.' },
+      { name: 'num_chars', desc: 'Número de caracteres a retornar.' },
+    ],
+    examples: [
+      { code: 'DDD = RIGHT(Clientes[Telefone], 8)', desc: 'Extrai os últimos 8 dígitos do telefone.' },
+    ],
+    notes: 'Útil para extrair sufixos ou partes finais de códigos.',
+    steps: ['Crie uma coluna calculada', 'Use RIGHT para extrair o fim do texto', 'Pressione Enter'],
+  },
+  {
+    name: 'MID',
+    category: 'Texto',
+    syntax: 'MID(<text>, <start_num>, <num_chars>)',
+    description: 'Retorna uma string de caracteres do meio de um texto.',
+    parameters: [
+      { name: 'text', desc: 'A string de texto.' },
+      { name: 'start_num', desc: 'Posição inicial (1-based).' },
+      { name: 'num_chars', desc: 'Número de caracteres.' },
+    ],
+    examples: [
+      { code: 'CNPJ Raiz = MID(Empresas[CNPJ], 1, 8)', desc: 'Extrai a raiz do CNPJ (primeiros 8 dígitos).' },
+    ],
+    notes: 'Combine com FIND para extrações dinâmicas.',
+    steps: ['Crie uma coluna calculada', 'Use MID para extrair parte do meio do texto', 'Pressione Enter'],
+  },
+  {
+    name: 'LEN',
+    category: 'Texto',
+    syntax: 'LEN(<text>)',
+    description: 'Retorna o número de caracteres em uma string.',
+    parameters: [{ name: 'text', desc: 'A string de texto.' }],
+    examples: [
+      { code: 'Tamanho CPF = LEN(Clientes[CPF])', desc: 'Conta os caracteres do CPF para validação.' },
+    ],
+    notes: 'Útil para validações de dados.',
+    steps: ['Crie uma coluna calculada', 'Use LEN para contar caracteres', 'Pressione Enter'],
+  },
+  {
+    name: 'UPPER',
+    category: 'Texto',
+    syntax: 'UPPER(<text>)',
+    description: 'Converte texto para maiúsculas.',
+    parameters: [{ name: 'text', desc: 'A string de texto.' }],
+    examples: [
+      { code: 'Nome Maiúsculo = UPPER(Clientes[Nome])', desc: 'Padroniza nomes em maiúsculo.' },
+    ],
+    notes: 'Use para padronização de dados de texto.',
+    steps: ['Crie uma coluna calculada', 'Use UPPER para converter para maiúsculas', 'Pressione Enter'],
+  },
+  {
+    name: 'LOWER',
+    category: 'Texto',
+    syntax: 'LOWER(<text>)',
+    description: 'Converte texto para minúsculas.',
+    parameters: [{ name: 'text', desc: 'A string de texto.' }],
+    examples: [
+      { code: 'Email Lower = LOWER(Clientes[Email])', desc: 'Padroniza emails em minúsculo.' },
+    ],
+    notes: 'Use para padronização de emails e identificadores.',
+    steps: ['Crie uma coluna calculada', 'Use LOWER para converter para minúsculas', 'Pressione Enter'],
+  },
+  {
+    name: 'TRIM',
+    category: 'Texto',
+    syntax: 'TRIM(<text>)',
+    description: 'Remove espaços extras do início, fim e meio de um texto.',
+    parameters: [{ name: 'text', desc: 'A string de texto.' }],
+    examples: [
+      { code: 'Nome Limpo = TRIM(Clientes[Nome])', desc: 'Remove espaços desnecessários dos nomes.' },
+    ],
+    notes: 'Essencial para limpeza de dados importados.',
+    steps: ['Crie uma coluna calculada', 'Use TRIM para limpar espaços', 'Pressione Enter'],
+  },
+  {
+    name: 'SUBSTITUTE',
+    category: 'Texto',
+    syntax: 'SUBSTITUTE(<text>, <old_text>, <new_text>[, <instance_num>])',
+    description: 'Substitui texto existente por novo texto em uma string.',
+    parameters: [
+      { name: 'text', desc: 'A string original.' },
+      { name: 'old_text', desc: 'Texto a ser substituído.' },
+      { name: 'new_text', desc: 'Texto de substituição.' },
+      { name: 'instance_num', desc: 'Número da ocorrência a substituir (opcional).' },
+    ],
+    examples: [
+      { code: 'Telefone Limpo = SUBSTITUTE(Clientes[Telefone], "-", "")', desc: 'Remove hífens do telefone.' },
+    ],
+    notes: 'Sensível a maiúsculas/minúsculas.',
+    steps: ['Crie uma coluna calculada', 'Use SUBSTITUTE para substituir partes do texto', 'Pressione Enter'],
+  },
+  {
+    name: 'FORMAT',
+    category: 'Texto',
+    syntax: 'FORMAT(<value>, <format_string>)',
+    description: 'Converte um valor para texto usando o formato especificado.',
+    parameters: [
+      { name: 'value', desc: 'O valor a formatar.' },
+      { name: 'format_string', desc: 'A string de formato.' },
+    ],
+    examples: [
+      { code: 'Data Formatada = FORMAT(TODAY(), "DD/MM/YYYY")', desc: 'Formata a data atual.' },
+      { code: 'Valor Moeda = FORMAT([Receita], "R$ #,##0.00")', desc: 'Formata valor como moeda brasileira.' },
+    ],
+    notes: 'Converte para texto — cuidado ao usar em medidas numéricas.',
+    steps: ['Use FORMAT em colunas calculadas para formatação de exibição', 'Pressione Enter'],
+  },
+  {
+    name: 'FIND',
+    category: 'Texto',
+    syntax: 'FIND(<find_text>, <within_text>[, <start_num>[, <NotFoundValue>]])',
+    description: 'Encontra a posição de uma string dentro de outra (sensível a maiúsculas).',
+    parameters: [
+      { name: 'find_text', desc: 'Texto a encontrar.' },
+      { name: 'within_text', desc: 'Texto onde procurar.' },
+      { name: 'start_num', desc: 'Posição inicial da busca (padrão: 1).' },
+      { name: 'NotFoundValue', desc: 'Valor a retornar se não encontrado.' },
+    ],
+    examples: [
+      { code: 'Pos Arroba = FIND("@", Clientes[Email], 1, 0)', desc: 'Encontra a posição do @ no email.' },
+    ],
+    notes: 'Retorna erro se não encontrado e NotFoundValue não for especificado.',
+    steps: ['Use FIND em colunas calculadas para localizar texto', 'Combine com MID para extrações dinâmicas', 'Pressione Enter'],
+  },
+
+  // ===== MATH =====
+  {
+    name: 'DIVIDE',
+    category: 'Matemática',
+    syntax: 'DIVIDE(<numerator>, <denominator>[, <alternateresult>])',
+    description: 'Executa divisão segura, retornando resultado alternativo em caso de divisão por zero.',
+    parameters: [
+      { name: 'numerator', desc: 'Dividendo.' },
+      { name: 'denominator', desc: 'Divisor.' },
+      { name: 'alternateresult', desc: 'Valor a retornar quando denominador é zero (padrão: BLANK).' },
+    ],
+    examples: [
+      { code: 'Margem% = DIVIDE([Lucro], [Receita], 0)', desc: 'Calcula margem com proteção contra divisão por zero.' },
+      { code: 'Taxa Conversão = DIVIDE([Pedidos], [Visitas], BLANK())', desc: 'Taxa de conversão.' },
+    ],
+    notes: 'Sempre prefira DIVIDE ao invés do operador / para divisões em medidas.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Use DIVIDE para divisões seguras', 'Pressione Enter'],
+  },
+  {
+    name: 'ROUND',
+    category: 'Matemática',
+    syntax: 'ROUND(<number>, <num_digits>)',
+    description: 'Arredonda um número para um número especificado de dígitos.',
+    parameters: [
+      { name: 'number', desc: 'O número a arredondar.' },
+      { name: 'num_digits', desc: 'Número de casas decimais (negativo para arredondar à esquerda do decimal).' },
+    ],
+    examples: [
+      { code: 'Margem Arredondada = ROUND([Margem%] * 100, 2)', desc: 'Arredonda a margem para 2 casas decimais.' },
+    ],
+    notes: 'Use ROUNDUP e ROUNDDOWN para arredondamentos específicos.',
+    steps: ['Use ROUND em medidas para controlar precisão numérica', 'Pressione Enter'],
+  },
+  {
+    name: 'ABS',
+    category: 'Matemática',
+    syntax: 'ABS(<number>)',
+    description: 'Retorna o valor absoluto (positivo) de um número.',
+    parameters: [{ name: 'number', desc: 'O número.' }],
+    examples: [
+      { code: 'Variação Absoluta = ABS([Vendas Atual] - [Vendas Anterior])', desc: 'Variação sem sinal negativo.' },
+    ],
+    notes: 'Útil para cálculos de variação e diferença.',
+    steps: ['Use ABS para obter valores sempre positivos', 'Pressione Enter'],
+  },
+  {
+    name: 'POWER',
+    category: 'Matemática',
+    syntax: 'POWER(<number>, <power>)',
+    description: 'Retorna um número elevado a uma potência.',
+    parameters: [
+      { name: 'number', desc: 'A base.' },
+      { name: 'power', desc: 'O expoente.' },
+    ],
+    examples: [
+      { code: 'Quadrado = POWER([Valor], 2)', desc: 'Calcula o quadrado do valor.' },
+    ],
+    notes: 'Use ^ como operador alternativo.',
+    steps: ['Use POWER em colunas calculadas ou medidas', 'Pressione Enter'],
+  },
+  {
+    name: 'SQRT',
+    category: 'Matemática',
+    syntax: 'SQRT(<number>)',
+    description: 'Retorna a raiz quadrada de um número.',
+    parameters: [{ name: 'number', desc: 'O número (deve ser positivo).' }],
+    examples: [
+      { code: 'Raiz = SQRT([Variância])', desc: 'Calcula o desvio padrão a partir da variância.' },
+    ],
+    notes: 'Retorna erro se o número for negativo.',
+    steps: ['Use SQRT em colunas calculadas', 'Pressione Enter'],
+  },
+  {
+    name: 'MOD',
+    category: 'Matemática',
+    syntax: 'MOD(<number>, <divisor>)',
+    description: 'Retorna o resto da divisão de um número pelo divisor.',
+    parameters: [
+      { name: 'number', desc: 'O dividendo.' },
+      { name: 'divisor', desc: 'O divisor.' },
+    ],
+    examples: [
+      { code: 'É Par = IF(MOD([ID], 2) = 0, "Par", "Ímpar")', desc: 'Verifica se o ID é par ou ímpar.' },
+    ],
+    notes: 'Útil para agrupamentos e verificações de paridade.',
+    steps: ['Use MOD em colunas calculadas para operações de módulo', 'Pressione Enter'],
+  },
+
+  // ===== STATISTICAL =====
+  {
+    name: 'RANKX',
+    category: 'Estatística',
+    syntax: 'RANKX(<table>, <expression>[, <value>[, <order>[, <ties>]]])',
+    description: 'Retorna a classificação de um número em uma lista de números para cada linha.',
+    parameters: [
+      { name: 'table', desc: 'A tabela sobre a qual calcular o ranking.' },
+      { name: 'expression', desc: 'A expressão a ordenar.' },
+      { name: 'value', desc: 'O valor a classificar.' },
+      { name: 'order', desc: 'ASC ou DESC (padrão: DESC).' },
+      { name: 'ties', desc: 'Como tratar empates: Skip, Dense.' },
+    ],
+    examples: [
+      { code: 'Rank Vendas = RANKX(ALL(Produtos), [Total Vendas])', desc: 'Classifica produtos por total de vendas.' },
+      { code: 'Top 10 = IF(RANKX(ALL(Clientes), [Total Vendas]) <= 10, "Top 10", "Outros")', desc: 'Identifica os 10 maiores clientes.' },
+    ],
+    notes: 'Use ALL para garantir que o ranking seja global e não afetado por filtros.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Digite a fórmula RANKX',
+      'Pressione Enter',
+      'Use em uma tabela visual para visualizar o ranking',
+    ],
+  },
+  {
+    name: 'PERCENTILE.INC',
+    category: 'Estatística',
+    syntax: 'PERCENTILE.INC(<column>, <k>)',
+    description: 'Retorna o percentil k (inclusivo) de valores em uma coluna.',
+    parameters: [
+      { name: 'column', desc: 'A coluna com valores numéricos.' },
+      { name: 'k', desc: 'O percentil entre 0 e 1.' },
+    ],
+    examples: [
+      { code: 'P90 Vendas = PERCENTILE.INC(Vendas[Valor], 0.9)', desc: 'Retorna o valor do percentil 90 das vendas.' },
+    ],
+    notes: 'Use P75, P90, P95 para análise de distribuição.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Use PERCENTILE.INC', 'Pressione Enter'],
+  },
+  {
+    name: 'STDEV.S',
+    category: 'Estatística',
+    syntax: 'STDEV.S(<column>)',
+    description: 'Retorna o desvio padrão de uma amostra de valores.',
+    parameters: [{ name: 'column', desc: 'A coluna com valores.' }],
+    examples: [
+      { code: 'Desvio Vendas = STDEV.S(Vendas[Valor])', desc: 'Desvio padrão das vendas.' },
+    ],
+    notes: 'Use STDEV.P para população completa.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Use STDEV.S para análise estatística', 'Pressione Enter'],
+  },
+  {
+    name: 'VAR.S',
+    category: 'Estatística',
+    syntax: 'VAR.S(<column>)',
+    description: 'Retorna a variância de uma amostra de valores.',
+    parameters: [{ name: 'column', desc: 'A coluna com valores.' }],
+    examples: [
+      { code: 'Variância Vendas = VAR.S(Vendas[Valor])', desc: 'Variância das vendas.' },
+    ],
+    notes: 'Raiz quadrada da variância é o desvio padrão.',
+    steps: ['Clique em "Modelagem" > "Nova Medida"', 'Use VAR.S para análise estatística', 'Pressione Enter'],
+  },
+
+  // ===== DATE/TIME =====
+  {
+    name: 'TODAY',
+    category: 'Data e Hora',
+    syntax: 'TODAY()',
+    description: 'Retorna a data atual.',
+    parameters: [],
+    examples: [
+      { code: 'Dias Desde Venda = TODAY() - Vendas[DataVenda]', desc: 'Calcula quantos dias faz desde a venda.' },
+    ],
+    notes: 'Calculado dinamicamente cada vez que o relatório é aberto.',
+    steps: ['Use TODAY() em medidas ou colunas calculadas para data atual', 'Pressione Enter'],
+  },
+  {
+    name: 'NOW',
+    category: 'Data e Hora',
+    syntax: 'NOW()',
+    description: 'Retorna a data e hora atuais.',
+    parameters: [],
+    examples: [
+      { code: 'Timestamp = FORMAT(NOW(), "DD/MM/YYYY HH:MM:SS")', desc: 'Formata data e hora atual.' },
+    ],
+    notes: 'Inclui a hora, diferente de TODAY() que retorna apenas a data.',
+    steps: ['Use NOW() quando precisar de data e hora juntos', 'Pressione Enter'],
+  },
+  {
+    name: 'DATE',
+    category: 'Data e Hora',
+    syntax: 'DATE(<year>, <month>, <day>)',
+    description: 'Cria um valor de data a partir de year, month, day.',
+    parameters: [
+      { name: 'year', desc: 'O ano (1900-9999).' },
+      { name: 'month', desc: 'O mês (1-12).' },
+      { name: 'day', desc: 'O dia (1-31).' },
+    ],
+    examples: [
+      { code: 'Data Inicio = DATE(2024, 1, 1)', desc: 'Cria a data 01/01/2024.' },
+    ],
+    notes: 'Use para criar datas estáticas em fórmulas.',
+    steps: ['Use DATE para criar datas específicas em medidas', 'Pressione Enter'],
+  },
+  {
+    name: 'YEAR',
+    category: 'Data e Hora',
+    syntax: 'YEAR(<date>)',
+    description: 'Retorna o ano de uma data como inteiro de 4 dígitos.',
+    parameters: [{ name: 'date', desc: 'A data.' }],
+    examples: [
+      { code: 'Ano = YEAR(Vendas[Data])', desc: 'Extrai o ano da data da venda.' },
+    ],
+    notes: 'Use em colunas calculadas para criar hierarquias de data.',
+    steps: ['Crie uma coluna calculada', 'Use YEAR para extrair o ano', 'Pressione Enter'],
+  },
+  {
+    name: 'MONTH',
+    category: 'Data e Hora',
+    syntax: 'MONTH(<date>)',
+    description: 'Retorna o mês como número de 1 (janeiro) a 12 (dezembro).',
+    parameters: [{ name: 'date', desc: 'A data.' }],
+    examples: [
+      { code: 'Mês = MONTH(Vendas[Data])', desc: 'Extrai o número do mês.' },
+    ],
+    notes: 'Use FORMAT(date, "MMMM") para nome do mês.',
+    steps: ['Crie uma coluna calculada', 'Use MONTH para extrair o mês', 'Pressione Enter'],
+  },
+  {
+    name: 'DAY',
+    category: 'Data e Hora',
+    syntax: 'DAY(<date>)',
+    description: 'Retorna o dia do mês como número de 1 a 31.',
+    parameters: [{ name: 'date', desc: 'A data.' }],
+    examples: [
+      { code: 'Dia = DAY(Vendas[Data])', desc: 'Extrai o dia do mês.' },
+    ],
+    notes: 'Use WEEKDAY para o dia da semana.',
+    steps: ['Crie uma coluna calculada', 'Use DAY para extrair o dia', 'Pressione Enter'],
+  },
+  {
+    name: 'WEEKDAY',
+    category: 'Data e Hora',
+    syntax: 'WEEKDAY(<date>[, <return_type>])',
+    description: 'Retorna o dia da semana como número.',
+    parameters: [
+      { name: 'date', desc: 'A data.' },
+      { name: 'return_type', desc: '1=Dom-Sáb, 2=Seg-Dom, 3=Seg=0.' },
+    ],
+    examples: [
+      { code: 'Dia Semana = WEEKDAY(Vendas[Data], 2)', desc: 'Dia da semana (1=Segunda, 7=Domingo).' },
+    ],
+    notes: 'Use FORMAT(date, "DDDD") para nome do dia.',
+    steps: ['Crie uma coluna calculada', 'Use WEEKDAY para o dia da semana', 'Pressione Enter'],
+  },
+  {
+    name: 'EOMONTH',
+    category: 'Data e Hora',
+    syntax: 'EOMONTH(<start_date>, <months>)',
+    description: 'Retorna o último dia do mês, N meses antes ou depois.',
+    parameters: [
+      { name: 'start_date', desc: 'Data de início.' },
+      { name: 'months', desc: 'Número de meses a adicionar (negativo para antes).' },
+    ],
+    examples: [
+      { code: 'Fim do Mês = EOMONTH(TODAY(), 0)', desc: 'Último dia do mês atual.' },
+      { code: 'Fim Mês Anterior = EOMONTH(TODAY(), -1)', desc: 'Último dia do mês anterior.' },
+    ],
+    notes: 'Muito usado para filtros de período.',
+    steps: ['Use EOMONTH em medidas ou colunas calculadas para datas de fim de mês', 'Pressione Enter'],
+  },
+  {
+    name: 'DATEDIFF',
+    category: 'Data e Hora',
+    syntax: 'DATEDIFF(<date1>, <date2>, <interval>)',
+    description: 'Retorna a diferença entre duas datas em unidades especificadas.',
+    parameters: [
+      { name: 'date1', desc: 'Data de início.' },
+      { name: 'date2', desc: 'Data de fim.' },
+      { name: 'interval', desc: 'SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, QUARTER, YEAR.' },
+    ],
+    examples: [
+      { code: 'Idade = DATEDIFF(Clientes[DataNasc], TODAY(), YEAR)', desc: 'Calcula a idade em anos.' },
+      { code: 'Dias Entrega = DATEDIFF(Pedidos[DataPedido], Pedidos[DataEntrega], DAY)', desc: 'Dias para entrega.' },
+    ],
+    notes: 'A unidade determina a precisão do cálculo.',
+    steps: ['Crie uma coluna calculada', 'Use DATEDIFF para diferenças de datas', 'Pressione Enter'],
+  },
+
+  // ===== TABLE =====
+  {
+    name: 'SUMMARIZE',
+    category: 'Tabela',
+    syntax: 'SUMMARIZE(<table>, <groupBy_columnName>[, <groupBy_columnName>]...[, <name>, <expression>]...)',
+    description: 'Cria uma tabela resumida com grupos e agregações.',
+    parameters: [
+      { name: 'table', desc: 'A tabela base.' },
+      { name: 'groupBy_columnName', desc: 'Colunas para agrupar.' },
+      { name: 'name, expression', desc: 'Pares de nome e expressão para colunas calculadas (opcional).' },
+    ],
+    examples: [
+      { code: 'Resumo Vendas = SUMMARIZE(Vendas, Vendas[Produto], Vendas[Regiao], "Total", SUM(Vendas[Valor]))', desc: 'Resume vendas por produto e região.' },
+    ],
+    notes: 'Use SUMMARIZECOLUMNS para melhor performance.',
+    steps: ['Use SUMMARIZE em medidas de tabela ou variáveis', 'Pressione Enter'],
+  },
+  {
+    name: 'VALUES',
+    category: 'Tabela',
+    syntax: 'VALUES(<TableNameOrColumnName>)',
+    description: 'Retorna uma tabela de valores únicos de uma coluna ou tabela completa.',
+    parameters: [{ name: 'TableNameOrColumnName', desc: 'Coluna ou tabela.' }],
+    examples: [
+      { code: 'Qtd Categorias = COUNTROWS(VALUES(Produtos[Categoria]))', desc: 'Conta categorias únicas no contexto atual.' },
+    ],
+    notes: 'Inclui um linha em branco se houver valores relacionados com em branco.',
+    steps: ['Use VALUES dentro de COUNTROWS ou iteradores', 'Pressione Enter'],
+  },
+  {
+    name: 'DISTINCT',
+    category: 'Tabela',
+    syntax: 'DISTINCT(<column> | <table>)',
+    description: 'Retorna uma tabela de valores distintos, sem linha em branco.',
+    parameters: [{ name: 'column/table', desc: 'Coluna ou tabela.' }],
+    examples: [
+      { code: 'Clientes Únicos = COUNTROWS(DISTINCT(Vendas[ClienteID]))', desc: 'Conta clientes únicos.' },
+    ],
+    notes: 'Diferente de VALUES: não inclui linha em branco.',
+    steps: ['Use DISTINCT para obter valores únicos sem em branco', 'Pressione Enter'],
+  },
+  {
+    name: 'CROSSJOIN',
+    category: 'Tabela',
+    syntax: 'CROSSJOIN(<table1>, <table2>[, <table3>...])',
+    description: 'Retorna a combinação cartesiana de todas as tabelas especificadas.',
+    parameters: [{ name: 'table1, table2...', desc: 'Tabelas para cruzar.' }],
+    examples: [
+      { code: 'Combinações = CROSSJOIN(VALUES(Produtos[Categoria]), VALUES(Clientes[Regiao]))', desc: 'Todas as combinações de categoria e região.' },
+    ],
+    notes: 'Cuidado com tabelas grandes — o resultado pode ser enorme.',
+    steps: ['Use CROSSJOIN para criar tabelas de combinações', 'Use como tabela calculada na modelagem', 'Pressione Enter'],
+  },
+  {
+    name: 'UNION',
+    category: 'Tabela',
+    syntax: 'UNION(<table1>, <table2>[, <table3>...])',
+    description: 'Retorna a união de duas ou mais tabelas com a mesma estrutura.',
+    parameters: [{ name: 'table1, table2...', desc: 'Tabelas para unir.' }],
+    examples: [
+      { code: 'Todas Vendas = UNION(VendasOnline, VendasLoja)', desc: 'Combina vendas online e da loja física.' },
+    ],
+    notes: 'As tabelas devem ter o mesmo número de colunas e tipos compatíveis.',
+    steps: ['Use UNION para combinar tabelas com mesma estrutura', 'Crie como tabela calculada na modelagem', 'Pressione Enter'],
+  },
+  {
+    name: 'INTERSECT',
+    category: 'Tabela',
+    syntax: 'INTERSECT(<left_table>, <right_table>)',
+    description: 'Retorna as linhas que existem em ambas as tabelas.',
+    parameters: [
+      { name: 'left_table', desc: 'Primeira tabela.' },
+      { name: 'right_table', desc: 'Segunda tabela.' },
+    ],
+    examples: [
+      { code: 'Clientes Recorrentes = INTERSECT(VALUES(VendasJan[ClienteID]), VALUES(VendsFev[ClienteID]))', desc: 'Clientes que compraram em jan e fev.' },
+    ],
+    notes: 'Retorna apenas linhas comuns às duas tabelas.',
+    steps: ['Use INTERSECT para encontrar elementos em comum entre tabelas', 'Pressione Enter'],
+  },
+  {
+    name: 'EXCEPT',
+    category: 'Tabela',
+    syntax: 'EXCEPT(<left_table>, <right_table>)',
+    description: 'Retorna as linhas que existem na primeira tabela mas não na segunda.',
+    parameters: [
+      { name: 'left_table', desc: 'Tabela principal.' },
+      { name: 'right_table', desc: 'Tabela a subtrair.' },
+    ],
+    examples: [
+      { code: 'Clientes Inativos = EXCEPT(VALUES(Clientes[ID]), VALUES(Vendas[ClienteID]))', desc: 'Clientes que nunca compraram.' },
+    ],
+    notes: 'Complementar ao INTERSECT.',
+    steps: ['Use EXCEPT para encontrar diferenças entre tabelas', 'Pressione Enter'],
+  },
+  {
+    name: 'TOPN',
+    category: 'Tabela',
+    syntax: 'TOPN(<n_value>, <table>, <orderBy_expression>[, <order>]...)',
+    description: 'Retorna as N primeiras linhas de uma tabela ordenada.',
+    parameters: [
+      { name: 'n_value', desc: 'Número de linhas a retornar.' },
+      { name: 'table', desc: 'A tabela.' },
+      { name: 'orderBy_expression', desc: 'Expressão para ordenação.' },
+      { name: 'order', desc: 'ASC ou DESC.' },
+    ],
+    examples: [
+      { code: 'Top5 Produtos = TOPN(5, ALL(Produtos), [Total Vendas], DESC)', desc: 'Os 5 produtos mais vendidos.' },
+    ],
+    notes: 'Use com CALCULATE para filtrar apenas os top N.',
+    steps: ['Use TOPN para criar filtros dinâmicos de top N', 'Combine com CALCULATE para aplicar como filtro', 'Pressione Enter'],
+  },
+
+  // ===== INFORMATION =====
+  {
+    name: 'HASONEVALUE',
+    category: 'Informação',
+    syntax: 'HASONEVALUE(<columnName>)',
+    description: 'Retorna TRUE quando o contexto de filtro da coluna especificada tem apenas um valor.',
+    parameters: [{ name: 'columnName', desc: 'A coluna a verificar.' }],
+    examples: [
+      { code: 'Selecionado = IF(HASONEVALUE(Clientes[Nome]), VALUES(Clientes[Nome]), "Múltiplos")', desc: 'Mostra o nome se apenas um cliente selecionado.' },
+    ],
+    notes: 'Muito útil para titles dinâmicos e lógica condicional.',
+    steps: ['Use HASONEVALUE para verificar seleção única em segmentadores', 'Pressione Enter'],
+  },
+  {
+    name: 'SELECTEDVALUE',
+    category: 'Informação',
+    syntax: 'SELECTEDVALUE(<columnName>[, <alternateResult>])',
+    description: 'Retorna o valor selecionado quando há apenas uma seleção, ou o valor alternativo.',
+    parameters: [
+      { name: 'columnName', desc: 'A coluna.' },
+      { name: 'alternateResult', desc: 'Valor quando há múltiplas seleções (padrão: BLANK).' },
+    ],
+    examples: [
+      { code: 'Título = "Vendas de " & SELECTEDVALUE(Anos[Ano], "Todos os Anos")', desc: 'Título dinâmico baseado na seleção.' },
+    ],
+    notes: 'Equivalente simplificado de IF(HASONEVALUE(...), VALUES(...), ...)',
+    steps: ['Use SELECTEDVALUE para criar títulos e mensagens dinâmicas', 'Pressione Enter'],
+  },
+  {
+    name: 'ISFILTERED',
+    category: 'Informação',
+    syntax: 'ISFILTERED(<columnNameOrTable>)',
+    description: 'Retorna TRUE quando uma coluna ou tabela está sendo filtrada diretamente.',
+    parameters: [{ name: 'columnNameOrTable', desc: 'A coluna ou tabela.' }],
+    examples: [
+      { code: 'Debug = IF(ISFILTERED(Clientes[Estado]), "Filtrado", "Sem filtro")', desc: 'Indica se estado está sendo filtrado.' },
+    ],
+    notes: 'Use para lógica condicional baseada em filtros ativos.',
+    steps: ['Use ISFILTERED para detectar se filtros estão ativos', 'Pressione Enter'],
+  },
+  {
+    name: 'ISCROSSFILTERED',
+    category: 'Informação',
+    syntax: 'ISCROSSFILTERED(<columnNameOrTable>)',
+    description: 'Retorna TRUE quando uma coluna ou tabela está sendo filtrada direta ou indiretamente.',
+    parameters: [{ name: 'columnNameOrTable', desc: 'A coluna ou tabela.' }],
+    examples: [
+      { code: 'Filtro Indireto = ISCROSSFILTERED(Clientes)', desc: 'Verifica se a tabela Clientes tem filtro cruzado.' },
+    ],
+    notes: 'Mais abrangente que ISFILTERED — inclui filtros por relacionamento.',
+    steps: ['Use ISCROSSFILTERED para detectar filtros indiretos', 'Pressione Enter'],
+  },
+
+  // ===== VARIABLES =====
+  {
+    name: 'VAR / RETURN',
+    category: 'Variáveis',
+    syntax: 'VAR <name> = <expression>\nRETURN <expression>',
+    description: 'Declara variáveis dentro de uma expressão DAX para melhorar legibilidade e performance.',
+    parameters: [
+      { name: 'name', desc: 'Nome da variável.' },
+      { name: 'expression', desc: 'Expressão ou valor da variável.' },
+    ],
+    examples: [
+      {
+        code: `Crescimento YoY =
+VAR VendasAtual = [Total Vendas]
+VAR VendasAnteriores = CALCULATE([Total Vendas], SAMEPERIODLASTYEAR(Calendario[Data]))
+RETURN
+    DIVIDE(VendasAtual - VendasAnteriores, VendasAnteriores)`,
+        desc: 'Usa variáveis para clareza no cálculo de crescimento YoY.',
+      },
+    ],
+    notes: 'Variáveis são avaliadas apenas uma vez, melhorando performance. Use sempre que possível.',
+    steps: [
+      'Clique em "Modelagem" > "Nova Medida"',
+      'Declare variáveis com VAR',
+      'Use RETURN para retornar o resultado final',
+      'Pressione Enter',
+    ],
+  },
+];
+
+export const daxCategories = [...new Set(daxFunctions.map(f => f.category))];
