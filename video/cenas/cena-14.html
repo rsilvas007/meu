@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 14 · Anatomia de um exercício</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .janela { left: 0; top: 0; width: 1728px; height: 888px; }
+  .corpo { position: relative; font-size: 30px !important; line-height: 1.6 !important; padding: 44px 48px !important; }
+  .linha { display: grid; grid-template-columns: 1180px 1fr; align-items: start; }
+  .codigo { white-space: pre-wrap; padding-left: 2ch; text-indent: -2ch; }
+  .etq { justify-self: end; margin-top: 4px; font-family: 'Archivo'; font-size: 28px; font-weight: 700; color: #fff; background: var(--azul);
+         border-radius: 999px; padding: 6px 22px; white-space: nowrap; }
+  .etq::before { content: '← '; }
+</style>
+</head>
+<body class="escuro">
+<div id="palco">
+  <div class="seguro">
+    <div class="janela" id="ed">
+      <div class="barra-j"><i></i><i></i><i></i><b>content/nivel-0.json</b></div>
+      <div class="corpo" id="json"><div class="linha"><div class="codigo">{</div></div><div class="linha"><div class="codigo">  <span class="k">"titulo"</span>: <span class="s">"Somar os itens da cesta"</span>,</div></div><div class="linha"><div class="codigo">  <span class="k">"codigoInicial"</span>: <span class="s">"total_bruto = ____"</span>,</div><div class="etq" id="e1">o que o aluno recebe</div></div><div class="linha"><div class="codigo">  <span class="k">"dicas"</span>: [<span class="s">"Multiplique cada preço pela quantidade."</span>],</div><div class="etq" id="e2">ajuda em etapas</div></div><div class="linha"><div class="codigo">  <span class="k">"solucao"</span>: <span class="s">"total_bruto = (arroz * 2) + (feijao * 3) + oleo"</span>,</div><div class="etq" id="e3">a resposta certa</div></div><div class="linha"><div class="codigo">  <span class="k">"codigoTeste"</span>: <span class="s">"assert abs(total_bruto - 87.49) &lt; 0.01, 'O total esperado é 87.49'"</span></div><div class="etq" id="e4">o professor automático</div></div><div class="linha"><div class="codigo">}<span class="cursor" id="cur"></span></div></div></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "O conteúdo fica separado do código, em arquivos de texto. Cada exercício tem quatro partes…"
+  const cena = Cena({ id: 'cena-14', duracao: 10 });
+  const { tl } = cena;
+  // Digita só o código (as etiquetas entram quando a voz cita cada campo)
+  const etqs = [...document.querySelectorAll('.etq')];
+  etqs.forEach((e) => e.remove());
+  const fim = cena.digitarRico(document.getElementById('json'), 0.6, 75, document.getElementById('cur'));
+  document.querySelectorAll('.linha').forEach((l, i) => { const e = etqs[i - 2]; if (e && i >= 2 && i <= 5) l.appendChild(e); });
+  cena.cursor(document.getElementById('cur'), 0.6, fim, 0.3);
+  const e = { opacity: 0, x: 20, duration: 0.4, ease: 'power2.out' };
+  tl.from('#ed', { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' }, 0)
+    .from('#e1', e, cena.deixa('inicial', 5.9))
+    .from('#e2', e, cena.deixa('dicas', 7.4))
+    .from('#e3', e, cena.deixa('solucao', 8.3))
+    .from('#e4', e, cena.deixa('teste', 8.9))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

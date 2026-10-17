@@ -1,0 +1,3 @@
+$ python tests/validar_exercicios.py
+
+100 itens conferidos, 0 com problema.

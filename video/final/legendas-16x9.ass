@@ -1,0 +1,97 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Legenda,Archivo Legenda,54,&H00FFFFFF,&H00FFFFFF,&H0024140B,&H00000000,0,0,0,0,100,100,1,0,1,3,1,2,96,96,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:03.87,Legenda,,0,0,0,,Eu criei uma plataforma inteira de\NPython para os meus alunos usando
+Dialogue: 0,0:00:03.90,0:00:05.51,Legenda,,0,0,0,,inteligência artificial.
+Dialogue: 0,0:00:05.80,0:00:08.39,Legenda,,0,0,0,,Em poucos minutos, a IA entregou tudo:
+Dialogue: 0,0:00:08.54,0:00:11.81,Legenda,,0,0,0,,lições, exercícios,\Ncorreção automática.
+Dialogue: 0,0:00:11.96,0:00:13.21,Legenda,,0,0,0,,Parecia perfeito.
+Dialogue: 0,0:00:13.50,0:00:14.67,Legenda,,0,0,0,,Até eu testar.
+Dialogue: 0,0:00:14.90,0:00:19.35,Legenda,,0,0,0,,Trinta e cinco exercícios passavam sem\No aluno escrever uma linha de código.
+Dialogue: 0,0:00:20.37,0:00:24.18,Legenda,,0,0,0,,Eu sou professor no SENAI, e o\Nmeu desafio é sempre o mesmo:
+Dialogue: 0,0:00:24.53,0:00:27.00,Legenda,,0,0,0,,o aluno chega sem\Nnunca ter programado.
+Dialogue: 0,0:00:27.25,0:00:30.76,Legenda,,0,0,0,,Eu queria um lugar onde ele praticasse\NPython com problemas de verdade.
+Dialogue: 0,0:00:31.17,0:00:32.68,Legenda,,0,0,0,,O caixa de um mercadinho.
+Dialogue: 0,0:00:32.89,0:00:34.70,Legenda,,0,0,0,,A planilha bagunçada do RH.
+Dialogue: 0,0:00:35.11,0:00:38.16,Legenda,,0,0,0,,O relatório de uma empresa\Ncom filiais em três países.
+Dialogue: 0,0:00:38.55,0:00:42.52,Legenda,,0,0,0,,E sem instalar nada, porque\Ncomputador de laboratório é bloqueado.
+Dialogue: 0,0:00:43.40,0:00:45.92,Legenda,,0,0,0,,O primeiro passo foi\Nescrever um bom prompt.
+Dialogue: 0,0:00:46.26,0:00:49.12,Legenda,,0,0,0,,E prompt bom é prompt específico.
+Dialogue: 0,0:00:49.16,0:00:53.62,Legenda,,0,0,0,,Eu disse quem é o aluno, qual é o\Nobjetivo e quais tecnologias usar.
+Dialogue: 0,0:00:53.86,0:00:56.98,Legenda,,0,0,0,,Pedi oito níveis, cada\Num com um projeto real.
+Dialogue: 0,0:00:57.28,0:01:00.04,Legenda,,0,0,0,,Pedi que cada lição\Ntivesse explicação curta,
+Dialogue: 0,0:01:00.08,0:01:02.62,Legenda,,0,0,0,,exemplo, erro comum e exercícios.
+Dialogue: 0,0:01:02.92,0:01:07.09,Legenda,,0,0,0,,Pedi correção automática, progresso\Nsalvo e que tudo rodasse no GitHub
+Dialogue: 0,0:01:07.12,0:01:08.48,Legenda,,0,0,0,,Pages, de graça.
+Dialogue: 0,0:01:08.52,0:01:12.37,Legenda,,0,0,0,,E o mais importante: pedi\Npara construir em etapas,
+Dialogue: 0,0:01:12.40,0:01:14.76,Legenda,,0,0,0,,me mostrando cada\Nparte antes de seguir.
+Dialogue: 0,0:01:14.96,0:01:18.31,Legenda,,0,0,0,,Quanto mais claro o\Npedido, menos a IA inventa.
+Dialogue: 0,0:01:19.14,0:01:21.05,Legenda,,0,0,0,,A primeira versão ficou bonita.
+Dialogue: 0,0:01:21.20,0:01:24.11,Legenda,,0,0,0,,Só que eu não confio em\Ncódigo que eu não testei.
+Dialogue: 0,0:01:24.32,0:01:28.19,Legenda,,0,0,0,,Então pedi para a IA rodar cada\Num dos exercícios duas vezes:
+Dialogue: 0,0:01:28.54,0:01:30.47,Legenda,,0,0,0,,uma com o código que o aluno recebe,
+Dialogue: 0,0:01:30.50,0:01:32.19,Legenda,,0,0,0,,e outra com a solução.
+Dialogue: 0,0:01:33.72,0:01:36.79,Legenda,,0,0,0,,O resultado: em trinta\Ne cinco exercícios,
+Dialogue: 0,0:01:36.82,0:01:39.23,Legenda,,0,0,0,,o código inicial já\Nvinha com a resposta.
+Dialogue: 0,0:01:39.52,0:01:42.89,Legenda,,0,0,0,,O aluno clicava em verificar\Ne passava sem fazer nada.
+Dialogue: 0,0:01:44.72,0:01:45.85,Legenda,,0,0,0,,E não parou aí.
+Dialogue: 0,0:01:46.12,0:01:49.83,Legenda,,0,0,0,,A planilha de funcionários tinha as\Ncolunas deslocadas por causa de uma
+Dialogue: 0,0:01:49.86,0:01:51.91,Legenda,,0,0,0,,vírgula.
+Dialogue: 0,0:01:51.94,0:01:56.37,Legenda,,0,0,0,,E o dia da semana estava errado em\Ntodas as trezentas e dez vendas.
+Dialogue: 0,0:01:56.50,0:01:58.59,Legenda,,0,0,0,,Nada disso aparece olhando a tela.
+Dialogue: 0,0:01:58.74,0:02:00.25,Legenda,,0,0,0,,Só aparece testando.
+Dialogue: 0,0:02:02.15,0:02:04.08,Legenda,,0,0,0,,Agora, vamos ver por dentro.
+Dialogue: 0,0:02:04.37,0:02:08.88,Legenda,,0,0,0,,O segredo para rodar Python direto\Nno navegador se chama Pyodide.
+Dialogue: 0,0:02:09.07,0:02:12.12,Legenda,,0,0,0,,Ele é o próprio Python,\Nconvertido para WebAssembly,
+Dialogue: 0,0:02:12.17,0:02:14.64,Legenda,,0,0,0,,um formato que qualquer\Nnavegador entende.
+Dialogue: 0,0:02:14.77,0:02:18.26,Legenda,,0,0,0,,Pensa num food truck: em vez\Nde o aluno ir até a cozinha,
+Dialogue: 0,0:02:18.29,0:02:19.74,Legenda,,0,0,0,,a cozinha vai até ele.
+Dialogue: 0,0:02:19.97,0:02:21.86,Legenda,,0,0,0,,O Python chega junto com a página,
+Dialogue: 0,0:02:21.89,0:02:23.22,Legenda,,0,0,0,,sem instalar nada.
+Dialogue: 0,0:02:23.49,0:02:25.64,Legenda,,0,0,0,,O conteúdo fica separado do código,
+Dialogue: 0,0:02:25.67,0:02:26.94,Legenda,,0,0,0,,em arquivos de texto.
+Dialogue: 0,0:02:27.19,0:02:29.18,Legenda,,0,0,0,,Cada exercício tem quatro partes:
+Dialogue: 0,0:02:29.21,0:02:33.16,Legenda,,0,0,0,,o código inicial, as dicas,\Na solução e um teste.
+Dialogue: 0,0:02:33.55,0:02:35.88,Legenda,,0,0,0,,O teste é Python puro, com assert.
+Dialogue: 0,0:02:36.15,0:02:41.26,Legenda,,0,0,0,,Por exemplo: se o total da compra não\Nder oitenta e sete reais e quarenta e
+Dialogue: 0,0:02:41.29,0:02:43.24,Legenda,,0,0,0,,nove centavos, ele avisa\No aluno o que conferir.
+Dialogue: 0,0:02:44.61,0:02:46.56,Legenda,,0,0,0,,E cada execução começa do zero,
+Dialogue: 0,0:02:46.59,0:02:50.14,Legenda,,0,0,0,,para que uma resposta antiga não\Nfaça o exercício passar por engano.
+Dialogue: 0,0:02:52.51,0:02:55.80,Legenda,,0,0,0,,Depois veio a parte que faz\No aluno aprender de verdade.
+Dialogue: 0,0:02:56.19,0:02:58.26,Legenda,,0,0,0,,Eu pedi analogias do dia a dia,
+Dialogue: 0,0:02:58.29,0:02:59.94,Legenda,,0,0,0,,do jeito que brasileiro entende.
+Dialogue: 0,0:03:00.33,0:03:03.04,Legenda,,0,0,0,,Variável é o pote de\Nmantimento com etiqueta:
+Dialogue: 0,0:03:03.35,0:03:05.76,Legenda,,0,0,0,,se você despeja sal no pote do açúcar,
+Dialogue: 0,0:03:05.83,0:03:06.74,Legenda,,0,0,0,,o açúcar some.
+Dialogue: 0,0:03:07.13,0:03:10.36,Legenda,,0,0,0,,Cada lição ganhou um\Nquadro de pode e não pode.
+Dialogue: 0,0:03:10.65,0:03:13.40,Legenda,,0,0,0,,Quando o aluno erra,\Naparece um exemplo parecido,
+Dialogue: 0,0:03:13.43,0:03:14.84,Legenda,,0,0,0,,que não entrega a resposta.
+Dialogue: 0,0:03:15.29,0:03:17.48,Legenda,,0,0,0,,E quando ele acerta\Ndo jeito mais difícil,
+Dialogue: 0,0:03:17.73,0:03:20.78,Legenda,,0,0,0,,a plataforma mostra uma solução\Nde referência para comparar.
+Dialogue: 0,0:03:20.81,0:03:24.40,Legenda,,0,0,0,,No visual, tirei a cara\Nde site gerado por IA:
+Dialogue: 0,0:03:24.61,0:03:26.64,Legenda,,0,0,0,,a trilha virou uma linha de produção,
+Dialogue: 0,0:03:26.67,0:03:28.70,Legenda,,0,0,0,,com uma estação para cada nível.
+Dialogue: 0,0:03:29.70,0:03:32.57,Legenda,,0,0,0,,Para publicar, juntei\Ntudo em um arquivo só.
+Dialogue: 0,0:03:32.72,0:03:35.23,Legenda,,0,0,0,,Subi no GitHub, ativei o GitHub Pages,
+Dialogue: 0,0:03:35.26,0:03:39.95,Legenda,,0,0,0,,e pronto: um link que qualquer aluno\Nabre no computador ou no celular.
+Dialogue: 0,0:03:40.04,0:03:43.59,Legenda,,0,0,0,,Sem servidor, sem mensalidade,\Nsem instalar nada.
+Dialogue: 0,0:03:43.88,0:03:46.35,Legenda,,0,0,0,,São oito níveis e cem atividades,
+Dialogue: 0,0:03:46.38,0:03:48.49,Legenda,,0,0,0,,todas conferidas automaticamente:
+Dialogue: 0,0:03:48.58,0:03:52.13,Legenda,,0,0,0,,a solução passa, e o código\Ninicial não passa sozinho.
+Dialogue: 0,0:03:53.04,0:03:56.77,Legenda,,0,0,0,,A inteligência artificial acelerou\Nsemanas de trabalho para algumas
+Dialogue: 0,0:03:56.80,0:03:57.60,Legenda,,0,0,0,,horas.
+Dialogue: 0,0:03:57.72,0:04:00.39,Legenda,,0,0,0,,Mas quem garantiu a\Nqualidade foi o teste.
+Dialogue: 0,0:04:00.96,0:04:01.99,Legenda,,0,0,0,,A IA sugere.
+Dialogue: 0,0:04:02.10,0:04:03.49,Legenda,,0,0,0,,O professor valida.
+Dialogue: 0,0:04:03.70,0:04:05.01,Legenda,,0,0,0,,O link está na descrição.
+Dialogue: 0,0:04:05.36,0:04:09.59,Legenda,,0,0,0,,Abre, faz o primeiro exercício e me\Nconta até qual nível você chegou.

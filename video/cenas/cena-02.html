@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 02 · A IA entregou tudo</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .painel { position: absolute; left: 0; top: 0; width: 1728px; height: 700px; background: var(--sup-escuro);
+            border: 2px solid var(--linha-escura); border-radius: 24px; padding: 48px 64px; display: flex; gap: 160px; }
+  .arvore { font-family: 'JetBrains Mono', monospace; font-size: 34px; line-height: 1.6; white-space: pre; }
+  .arvore div { will-change: transform; }
+  .g { color: #4A5E80; }            /* traços da árvore */
+  .p { color: var(--azul-escuro); font-weight: 700; }  /* pastas */
+  .a { color: var(--txt-escuro); }  /* arquivos */
+  .entregas { position: absolute; left: 0; right: 0; top: 760px; display: flex; gap: 32px; }
+  .tag { font-size: 36px; font-weight: 700; font-stretch: 112%; color: var(--txt-escuro); padding: 18px 34px;
+         border: 2px solid var(--azul-escuro); border-radius: 999px; }
+</style>
+</head>
+<body class="escuro">
+<div id="palco">
+  <div class="seguro">
+    <div class="painel">
+      <div class="arvore" id="col1"></div>
+      <div class="arvore" id="col2"></div>
+    </div>
+    <div class="entregas">
+      <div class="tag" id="t1">lições</div>
+      <div class="tag" id="t2">exercícios</div>
+      <div class="tag" id="t3">correção automática</div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "Em poucos minutos, ela entregou tudo" (início da cena)
+  const COL1 = [
+    ['', 'python-na-pratica/', 'p'],
+    ['├─ ', 'index.html', 'a'],
+    ['├─ ', 'css/', 'p'],
+    ['│  └─ ', 'estilo.css', 'a'],
+    ['├─ ', 'js/', 'p'],
+    ['│  └─ ', 'app.js', 'a'],
+    ['├─ ', 'data/', 'p'],
+    ['│  ├─ ', 'vendas.csv', 'a'],
+    ['│  ├─ ', 'funcionarios.csv', 'a'],
+    ['│  └─ ', 'filiais.csv', 'a'],
+    ['└─ ', 'content/', 'p'],
+  ];
+  const COL2 = Array.from({ length: 8 }, (_, i) => [i < 7 ? '├─ ' : '└─ ', `nivel-${i}.json`, 'a']);
+  COL2.unshift(['', 'content/', 'p']);
+  const montar = (id, linhas) => document.getElementById(id).innerHTML =
+    linhas.map(([g, n, c]) => `<div><span class="g">${g}</span><span class="${c}">${n}</span></div>`).join('');
+  montar('col1', COL1); montar('col2', COL2);
+
+  const cena = Cena({ id: 'cena-02', duracao: 6 });
+  const { tl } = cena;
+  // Cada linha surge de cima para baixo (stagger 0,08 s)
+  tl.from('.painel', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
+    .from('.arvore div', { opacity: 0, x: -16, duration: 0.3, ease: 'power2.out', stagger: 0.08 }, 0.2)
+    // "…lições, exercícios, correção automática."
+    .from('#t1', { opacity: 0, y: 20, duration: 0.4, ease: 'power2.out' }, cena.deixa('licoes', 2.2))
+    .from('#t2', { opacity: 0, y: 20, duration: 0.4, ease: 'power2.out' }, cena.deixa('exercicios', 2.75))
+    .from('#t3', { opacity: 0, y: 20, duration: 0.4, ease: 'power2.out' }, cena.deixa('correcao', 3.4))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

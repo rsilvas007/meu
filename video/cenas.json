@@ -1,0 +1,348 @@
+{
+  "projeto": "Como criei o Python na Prática com IA",
+  "duracao": "6:40",
+  "fps": 30,
+  "formatos": {
+    "principal": [
+      1920,
+      1080
+    ],
+    "corte": [
+      1080,
+      1920
+    ]
+  },
+  "voz": [
+    {
+      "bloco": "B1",
+      "titulo": "Gancho",
+      "inicio": "0:00",
+      "fim": "0:20",
+      "texto": "Eu pedi para uma inteligência artificial criar uma plataforma inteira de Python para os meus alunos. / Em poucos minutos, ela entregou tudo: lições, exercícios, correção automática. / Parecia perfeito. / Até eu testar. / Trinta e cinco exercícios passavam sem o aluno escrever uma linha de código."
+    },
+    {
+      "bloco": "B2",
+      "titulo": "A ideia",
+      "inicio": "0:20",
+      "fim": "0:50",
+      "texto": "Eu sou professor no SENAI, e o meu desafio é sempre o mesmo: o aluno chega sem nunca ter programado. / Eu queria um lugar onde ele praticasse Python com problemas de verdade. / O caixa de um mercadinho. / A planilha bagunçada do RH. / O relatório de uma empresa com filiais em três países. / E sem instalar nada, porque computador de laboratório é bloqueado."
+    },
+    {
+      "bloco": "B3",
+      "titulo": "O prompt",
+      "inicio": "0:50",
+      "fim": "1:40",
+      "texto": "O primeiro passo foi escrever um bom prompt. / E prompt bom é prompt específico. / Eu disse quem é o aluno, qual é o objetivo e quais tecnologias usar. / Pedi oito níveis, cada um com um projeto real. / Pedi que cada lição tivesse explicação curta, exemplo, erro comum e exercícios. / Pedi correção automática, progresso salvo e que tudo rodasse no GitHub Pages, de graça. / E o mais importante: pedi para construir em etapas, me mostrando cada parte antes de seguir. / Quanto mais claro o pedido, menos a IA inventa."
+    },
+    {
+      "bloco": "B4",
+      "titulo": "O teste que mudou tudo",
+      "inicio": "1:40",
+      "fim": "2:50",
+      "texto": "A primeira versão ficou bonita. / Só que eu não confio em código que eu não testei. / Então pedi para a IA rodar cada um dos exercícios duas vezes: / uma com o código que o aluno recebe, e outra com a solução. / O resultado: em trinta e cinco exercícios, o código inicial já vinha com a resposta. / O aluno clicava em verificar e passava sem fazer nada. / E não parou aí. / A planilha de funcionários tinha as colunas deslocadas por causa de uma vírgula. / E o dia da semana estava errado em todas as trezentas e dez vendas. / Nada disso aparece olhando a tela. / Só aparece testando."
+    },
+    {
+      "bloco": "B5",
+      "titulo": "Como funciona por dentro",
+      "inicio": "2:50",
+      "fim": "4:10",
+      "texto": "Agora, por dentro. / O segredo para rodar Python no navegador se chama Pyodide [pai-ó-daid]. / É o próprio Python convertido para WebAssembly [uéb-ássembli], um formato que o navegador entende. / É como um food truck: / em vez de o aluno ir até a cozinha, a cozinha vai até ele. / O conteúdo fica separado do código, em arquivos de texto. / Cada exercício tem o código inicial, as dicas, a solução e um teste. / O teste é Python puro, com assert [a-sért]: / se o total não for oitenta e sete e quarenta e nove, ele avisa o aluno o que conferir. / E cada execução começa do zero, para uma resposta antiga não fazer o exercício passar por engano."
+    },
+    {
+      "bloco": "B6",
+      "titulo": "Didática e visual",
+      "inicio": "4:10",
+      "fim": "5:10",
+      "texto": "Depois veio a parte que faz o aluno aprender de verdade. / Eu pedi analogias do dia a dia, do jeito que brasileiro entende. / Variável é o pote de mantimento com etiqueta: / se você despeja sal no pote do açúcar, o açúcar some. / Cada lição ganhou um quadro de pode e não pode. / Quando o aluno erra, aparece um exemplo parecido, que não entrega a resposta. / E quando ele acerta do jeito mais difícil, a plataforma mostra uma solução de referência para comparar. / No visual, tirei a cara de site gerado por IA: / a trilha virou uma linha de produção, com uma estação para cada nível."
+    },
+    {
+      "bloco": "B7",
+      "titulo": "No ar",
+      "inicio": "5:10",
+      "fim": "6:00",
+      "texto": "Para publicar, juntei tudo em um arquivo só. / Subi no GitHub, ativei o GitHub Pages, e pronto: / um link que qualquer aluno abre no computador ou no celular. / Sem servidor, sem mensalidade, sem instalar nada. / São oito níveis e cem atividades, todas conferidas automaticamente: / a solução passa, e o código inicial não passa sozinho."
+    },
+    {
+      "bloco": "B8",
+      "titulo": "A lição",
+      "inicio": "6:00",
+      "fim": "6:40",
+      "texto": "A inteligência artificial acelerou semanas de trabalho para algumas horas. / Mas quem garantiu a qualidade foi o teste. / A IA sugere. / O professor valida. / O link está na descrição. / Abre, faz o primeiro exercício e me conta até qual nível você chegou."
+    }
+  ],
+  "cenas": [
+    {
+      "cena": 1,
+      "inicio": "0:00",
+      "fim": "0:06",
+      "bloco_voz": "B1",
+      "deixa_da_voz": "Eu pedi para uma inteligência artificial…",
+      "tela": "Caixa de chat vazia, estilo neutro (sem logo de nenhuma empresa)",
+      "animacao": "O prompt é digitado letra por letra; cursor piscando no fim",
+      "assets": [
+        "codigos/C1-prompt.txt"
+      ]
+    },
+    {
+      "cena": 2,
+      "inicio": "0:06",
+      "fim": "0:12",
+      "bloco_voz": "B1",
+      "deixa_da_voz": "Em poucos minutos, ela entregou tudo",
+      "tela": "Árvore de arquivos do projeto: index.html, css/, js/, content/nivel-0.json … nivel-7.json, data/*.csv",
+      "animacao": "Pastas e arquivos surgem um a um, de cima para baixo (stagger 0,08 s)",
+      "assets": []
+    },
+    {
+      "cena": 3,
+      "inicio": "0:12",
+      "fim": "0:20",
+      "bloco_voz": "B1",
+      "deixa_da_voz": "Trinta e cinco exercícios passavam…",
+      "tela": "Contador gigante centralizado sobre fundo escuro",
+      "animacao": "Número sobe de 0 a 35 em 1,5 s; ao chegar em 35 fica vermelho (#D21F2A) e treme uma vez",
+      "assets": []
+    },
+    {
+      "cena": 4,
+      "inicio": "0:20",
+      "fim": "0:35",
+      "bloco_voz": "B2",
+      "deixa_da_voz": "Eu sou professor no SENAI…",
+      "tela": "Ilustração plana de laboratório de informática (bancadas, monitores). Sem marca, sem pessoas reconhecíveis",
+      "animacao": "Zoom lento de 100% para 108%",
+      "assets": []
+    },
+    {
+      "cena": 5,
+      "inicio": "0:35",
+      "fim": "0:50",
+      "bloco_voz": "B2",
+      "deixa_da_voz": "O caixa de um mercadinho…",
+      "tela": "Três cartões: Mercadinho de bairro / Escritório / Multinacional, com ícone de traço simples",
+      "animacao": "Cada cartão entra (sobe 20 px + fade) exatamente quando a voz o cita",
+      "assets": []
+    },
+    {
+      "cena": 6,
+      "inicio": "0:50",
+      "fim": "1:10",
+      "bloco_voz": "B3",
+      "deixa_da_voz": "E prompt bom é prompt específico",
+      "tela": "Editor escuro com o prompt C1",
+      "animacao": "Linhas digitadas; '8 níveis', 'Pyodide', 'GitHub Pages' e 'em etapas' ganham marca-texto amarelo quando a voz fala",
+      "assets": [
+        "codigos/C1-prompt.txt"
+      ]
+    },
+    {
+      "cena": 7,
+      "inicio": "1:10",
+      "fim": "1:40",
+      "bloco_voz": "B3",
+      "deixa_da_voz": "Pedi para construir em etapas…",
+      "tela": "Checklist com 4 itens: Base + Nível 0 / Níveis 1 a 3 / Níveis 4 a 7 / Revisão e publicação",
+      "animacao": "Cada item recebe um check desenhado (traço de 0,4 s)",
+      "assets": []
+    },
+    {
+      "cena": 8,
+      "inicio": "1:40",
+      "fim": "1:55",
+      "bloco_voz": "B4",
+      "deixa_da_voz": "A primeira versão ficou bonita",
+      "tela": "Print da trilha",
+      "animacao": "Print entra com leve zoom; uma linha azul percorre a trilha de cima para baixo",
+      "assets": [
+        "prints/01-trilha.png"
+      ]
+    },
+    {
+      "cena": 9,
+      "inicio": "1:55",
+      "fim": "2:15",
+      "bloco_voz": "B4",
+      "deixa_da_voz": "Então pedi para a IA rodar cada um dos exercícios duas vezes",
+      "tela": "Terminal escuro com o comando do C2",
+      "animacao": "Comando digitado; depois aparece 'código inicial → solução' em duas colunas",
+      "assets": [
+        "codigos/C2-teste-erros.txt"
+      ]
+    },
+    {
+      "cena": 10,
+      "inicio": "2:15",
+      "fim": "2:30",
+      "bloco_voz": "B4",
+      "deixa_da_voz": "O resultado: em trinta e cinco exercícios…",
+      "tela": "Mesmo terminal",
+      "animacao": "Linhas JA_VEM_RESOLVIDO aparecem em vermelho em cascata rápida até encher a tela; termina na linha 'Total'",
+      "assets": [
+        "codigos/C2-teste-erros.txt"
+      ]
+    },
+    {
+      "cena": 11,
+      "inicio": "2:30",
+      "fim": "2:50",
+      "bloco_voz": "B4",
+      "deixa_da_voz": "A planilha de funcionários tinha as colunas deslocadas…",
+      "tela": "CSV do C3 mostrado como planilha (grade com cabeçalho)",
+      "animacao": "A vírgula de 5.800,00 pisca em vermelho; o '00' escorrega para a coluna data_admissao e as colunas da direita deslizam uma casa. Depois corta para C3b, com as aspas, e tudo volta ao lugar",
+      "assets": [
+        "codigos/C3-planilha-quebrada.csv",
+        "codigos/C3b-planilha-corrigida.csv"
+      ]
+    },
+    {
+      "cena": 12,
+      "inicio": "2:50",
+      "fim": "3:10",
+      "bloco_voz": "B5",
+      "deixa_da_voz": "O segredo para rodar Python no navegador se chama Pyodide",
+      "tela": "Diagrama de 3 caixas: Navegador → WebAssembly → Python (Pyodide)",
+      "animacao": "Caixas aparecem da esquerda para a direita; setas desenhadas entre elas",
+      "assets": []
+    },
+    {
+      "cena": 13,
+      "inicio": "3:10",
+      "fim": "3:25",
+      "bloco_voz": "B5",
+      "deixa_da_voz": "É como um food truck…",
+      "tela": "Food truck em ilustração de traço + notebook",
+      "animacao": "Food truck entra pela esquerda e para ao lado do notebook; tela do notebook acende",
+      "assets": []
+    },
+    {
+      "cena": 14,
+      "inicio": "3:25",
+      "fim": "3:45",
+      "bloco_voz": "B5",
+      "deixa_da_voz": "Cada exercício tem o código inicial, as dicas…",
+      "tela": "JSON do C4",
+      "animacao": "Cada campo é digitado e recebe etiqueta lateral: 'o que o aluno recebe', 'ajuda em etapas', 'a resposta certa', 'o professor automático'",
+      "assets": [
+        "codigos/C4-exercicio.json"
+      ]
+    },
+    {
+      "cena": 15,
+      "inicio": "3:45",
+      "fim": "4:10",
+      "bloco_voz": "B5",
+      "deixa_da_voz": "O teste é Python puro, com assert",
+      "tela": "Editor com C5 + painel de correção",
+      "animacao": "Linha errada digitada → quadro amarelo 'Quase lá: O total_bruto esperado é 87.49, mas deu 42.79' desliza; linha certa digitada → círculo e check verde desenhados, texto 'Resposta correta'",
+      "assets": [
+        "codigos/C5-resposta-aluno.py",
+        "prints/08-exemplo-parecido.png",
+        "prints/09-solucao-referencia.png"
+      ]
+    },
+    {
+      "cena": 16,
+      "inicio": "4:10",
+      "fim": "4:30",
+      "bloco_voz": "B6",
+      "deixa_da_voz": "Variável é o pote de mantimento…",
+      "tela": "Dois potes de cozinha com etiqueta 'produto'",
+      "animacao": "Palavra 'Arroz' cai no pote; depois 'Macarrão' cai e 'Arroz' sai pela borda e some",
+      "assets": []
+    },
+    {
+      "cena": 17,
+      "inicio": "4:30",
+      "fim": "4:45",
+      "bloco_voz": "B6",
+      "deixa_da_voz": "Cada lição ganhou um quadro de pode e não pode",
+      "tela": "Print da lição com analogia e quadro Pode / Não pode",
+      "animacao": "Recorte do quadro: coluna verde destacada item por item, depois a vermelha",
+      "assets": [
+        "prints/07-analogia-pode-nao-pode.png"
+      ]
+    },
+    {
+      "cena": 18,
+      "inicio": "4:45",
+      "fim": "5:10",
+      "bloco_voz": "B6",
+      "deixa_da_voz": "Quando o aluno erra, aparece um exemplo parecido…",
+      "tela": "Prints: exemplo parecido → solução de referência → trilha",
+      "animacao": "Cortes rápidos entre os três; na trilha, as estações acendem em sequência",
+      "assets": [
+        "prints/08-exemplo-parecido.png",
+        "prints/09-solucao-referencia.png",
+        "prints/01-trilha.png"
+      ]
+    },
+    {
+      "cena": 19,
+      "inicio": "5:10",
+      "fim": "5:30",
+      "bloco_voz": "B7",
+      "deixa_da_voz": "Para publicar, juntei tudo em um arquivo só",
+      "tela": "Gravação de tela do upload no GitHub (o professor grava)",
+      "animacao": "Arquivo python-na-pratica.html arrastado; clique em Commit changes",
+      "assets": [
+        "GRAVAR: upload no GitHub"
+      ]
+    },
+    {
+      "cena": 20,
+      "inicio": "5:30",
+      "fim": "6:00",
+      "bloco_voz": "B7",
+      "deixa_da_voz": "um link que qualquer aluno abre…",
+      "tela": "Moldura de celular (prints/06-celular.png) e notebook (prints/02-licao-correcao.png) lado a lado",
+      "animacao": "Contador 0 → 100 atividades; termina com a linha do C2b",
+      "assets": [
+        "prints/06-celular.png",
+        "prints/02-licao-correcao.png",
+        "codigos/C2b-teste-ok.txt"
+      ]
+    },
+    {
+      "cena": 21,
+      "inicio": "6:00",
+      "fim": "6:25",
+      "bloco_voz": "B8",
+      "deixa_da_voz": "A IA sugere. O professor valida.",
+      "tela": "Frase em tela cheia, tipografia grande",
+      "animacao": "'A IA sugere.' aparece; pausa de 0,6 s; 'O professor valida.' entra embaixo com sublinhado vermelho desenhado",
+      "assets": []
+    },
+    {
+      "cena": 22,
+      "inicio": "6:25",
+      "fim": "6:40",
+      "bloco_voz": "B8",
+      "deixa_da_voz": "O link está na descrição…",
+      "tela": "Link + nome 'Professor Rafael Pereira'",
+      "animacao": "Link digitado; QR code aparece ao lado (gerar o QR do link)",
+      "assets": []
+    }
+  ],
+  "corte_9x16": [
+    {
+      "tempo": "0–12 s",
+      "audio": "B1 inteiro",
+      "cenas": "1 e 3"
+    },
+    {
+      "tempo": "12–30 s",
+      "audio": "B4, de 'Então pedi para a IA rodar…' até '…passava sem fazer nada'",
+      "cenas": "9 e 10"
+    },
+    {
+      "tempo": "30–45 s",
+      "audio": "B5, de 'O segredo para rodar Python…' até '…a cozinha vai até ele'",
+      "cenas": "12 e 13"
+    },
+    {
+      "tempo": "45–60 s",
+      "audio": "B8, de 'A IA sugere' até o fim",
+      "cenas": "21 e 22"
+    }
+  ]
+}

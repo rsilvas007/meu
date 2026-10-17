@@ -1,0 +1,7 @@
+{
+  "titulo": "Somar os itens da cesta",
+  "codigoInicial": "total_bruto = ____",
+  "dicas": ["Multiplique cada preço pela quantidade."],
+  "solucao": "total_bruto = (arroz * 2) + (feijao * 3) + oleo",
+  "codigoTeste": "assert abs(total_bruto - 87.49) < 0.01, 'O total esperado é 87.49'"
+}

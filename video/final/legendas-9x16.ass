@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Legenda,Archivo Legenda,64,&H00FFFFFF,&H00FFFFFF,&H0024140B,&H00000000,0,0,0,0,100,100,1,0,1,3,1,2,96,96,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.77,Legenda,,0,0,0,,Eu criei uma plataforma inteira de\NPython para os meus alunos usando
+Dialogue: 0,0:00:03.80,0:00:05.41,Legenda,,0,0,0,,inteligência artificial.
+Dialogue: 0,0:00:05.70,0:00:08.29,Legenda,,0,0,0,,Em poucos minutos, a IA entregou tudo:
+Dialogue: 0,0:00:08.44,0:00:11.71,Legenda,,0,0,0,,lições, exercícios,\Ncorreção automática.
+Dialogue: 0,0:00:11.86,0:00:13.11,Legenda,,0,0,0,,Parecia perfeito.
+Dialogue: 0,0:00:13.40,0:00:14.57,Legenda,,0,0,0,,Até eu testar.
+Dialogue: 0,0:00:14.80,0:00:19.25,Legenda,,0,0,0,,Trinta e cinco exercícios passavam sem\No aluno escrever uma linha de código.
+Dialogue: 0,0:00:19.58,0:00:23.45,Legenda,,0,0,0,,Então pedi para a IA rodar cada\Num dos exercícios duas vezes:
+Dialogue: 0,0:00:23.80,0:00:25.73,Legenda,,0,0,0,,uma com o código que o aluno recebe,
+Dialogue: 0,0:00:25.76,0:00:27.45,Legenda,,0,0,0,,e outra com a solução.
+Dialogue: 0,0:00:27.78,0:00:30.85,Legenda,,0,0,0,,O resultado: em trinta\Ne cinco exercícios,
+Dialogue: 0,0:00:30.88,0:00:33.29,Legenda,,0,0,0,,o código inicial já\Nvinha com a resposta.
+Dialogue: 0,0:00:33.58,0:00:36.95,Legenda,,0,0,0,,O aluno clicava em verificar\Ne passava sem fazer nada.
+Dialogue: 0,0:00:37.28,0:00:41.79,Legenda,,0,0,0,,O segredo para rodar Python direto\Nno navegador se chama Pyodide.
+Dialogue: 0,0:00:41.98,0:00:45.03,Legenda,,0,0,0,,Ele é o próprio Python,\Nconvertido para WebAssembly,
+Dialogue: 0,0:00:45.08,0:00:47.55,Legenda,,0,0,0,,um formato que qualquer\Nnavegador entende.
+Dialogue: 0,0:00:47.68,0:00:51.17,Legenda,,0,0,0,,Pensa num food truck: em vez\Nde o aluno ir até a cozinha,
+Dialogue: 0,0:00:51.20,0:00:52.65,Legenda,,0,0,0,,a cozinha vai até ele.
+Dialogue: 0,0:00:53.22,0:00:54.25,Legenda,,0,0,0,,A IA sugere.
+Dialogue: 0,0:00:54.36,0:00:55.75,Legenda,,0,0,0,,O professor valida.
+Dialogue: 0,0:00:55.96,0:00:57.27,Legenda,,0,0,0,,O link está na descrição.
+Dialogue: 0,0:00:57.62,0:01:01.85,Legenda,,0,0,0,,Abre, faz o primeiro exercício e me\Nconta até qual nível você chegou.

@@ -1,0 +1,11 @@
+Crie uma aplicação web chamada "Python na Prática:
+do Zero à Análise de Dados" para o GitHub Pages.
+
+Sou instrutor do SENAI. Alunos que nunca programaram.
+Foco em ANÁLISE DE DADOS, com situações reais:
+mercadinho, escritório e multinacional.
+
+- 8 níveis, cada um com UM mini-projeto real
+- Python no navegador com Pyodide
+- Correção automática e progresso salvo
+- Construa em etapas e me mostre cada uma

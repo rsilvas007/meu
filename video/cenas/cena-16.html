@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 16 · Pote com etiqueta</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .tr { fill: none; stroke: #13203A; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .vidro { fill: #FFFFFF; stroke: #13203A; stroke-width: 6; stroke-linejoin: round; }
+  .etq { fill: #FBE7A1; stroke: #13203A; stroke-width: 4; }
+  .etq-t { font-family: 'JetBrains Mono'; font-weight: 700; font-size: 40px; fill: #13203A; }
+  .palavra { font-family: 'Archivo'; font-weight: 800; font-size: 64px; font-stretch: 112%; fill: #0A4DA2; }
+  #codigo { position: absolute; left: 96px; top: 96px; font-family: 'JetBrains Mono', monospace; font-size: 44px; line-height: 1.5; white-space: pre; color: var(--txt-claro); }
+  #codigo .s { color: var(--azul); }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div id="codigo"><div id="c1">produto = <span class="s">"Arroz"</span></div><div id="c2">produto = <span class="s">"Macarrão"</span><span class="cursor" id="cur"></span></div></div>
+  <svg viewBox="0 0 1920 1080">
+    <defs><clipPath id="dentro"><path d="M640 470 h400 v380 q0 40 -40 40 h-320 q-40 0 -40 -40z"/></clipPath></defs>
+    <line class="tr" id="prat" x1="400" y1="896" x2="1520" y2="896" style="stroke:#9AA7BA"/>
+    <!-- pote "produto" (a variável) -->
+    <g id="pote1">
+      <path class="vidro" d="M640 470 h400 v380 q0 40 -40 40 h-320 q-40 0 -40 -40z"/>
+      <rect class="vidro" x="620" y="420" width="440" height="54" rx="10" id="tampa"/>
+      <g clip-path="url(#dentro)">
+        <text class="palavra" id="arroz" x="840" y="740" text-anchor="middle">Arroz</text>
+        <text class="palavra" id="macarrao" x="840" y="740" text-anchor="middle">Macarrão</text>
+      </g>
+      <rect class="etq" x="700" y="540" width="280" height="80" rx="10"/>
+      <text class="etq-t" x="840" y="594" text-anchor="middle">produto</text>
+    </g>
+    <!-- "Arroz" que sai pela borda (fora do recorte) -->
+    <text class="palavra" id="arroz-sai" x="840" y="740" text-anchor="middle" opacity="0">Arroz</text>
+    <!-- segundo pote, com outra etiqueta -->
+    <g id="pote2">
+      <path class="vidro" d="M1180 600 h220 v250 q0 40 -40 40 h-140 q-40 0 -40 -40z"/>
+      <rect class="vidro" x="1166" y="560" width="248" height="44" rx="8"/>
+      <rect class="etq" x="1205" y="650" width="170" height="64" rx="8"/>
+      <text class="etq-t" x="1290" y="694" text-anchor="middle" style="font-size:34px">preco</text>
+      <text class="palavra" x="1290" y="810" text-anchor="middle" style="font-size:48px">9.90</text>
+    </g>
+  </svg>
+</div>
+<script>
+  // Deixa: "Depois veio a parte que faz o aluno aprender… Variável é o pote de mantimento com etiqueta"
+  const cena = Cena({ id: 'cena-16', duracao: 14.6 });
+  const { tl } = cena;
+  const VAR = cena.deixa('variavel', 8), DESPEJA = cena.deixa('despeja', 11), SOME = cena.deixa('some', 13.5);
+  const cur = document.getElementById('cur');
+  const f1 = cena.digitarRico(document.getElementById('c1'), VAR, 30, cur);
+  const f2 = cena.digitarRico(document.getElementById('c2'), DESPEJA - 0.4, 30, cur);
+  cena.desenhar((t) => { const el = document.getElementById(t >= DESPEJA - 0.4 ? 'c2' : 'c1'); if (!el.contains(cur) && t >= VAR) el.appendChild(cur); });
+  cena.cursor(cur, VAR, f2, VAR);
+  const e = { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' };
+  gsap.set(['#arroz', '#macarrao'], { opacity: 0 });
+  tl.from('#prat', { opacity: 0, duration: 0.3 }, 0)
+    .from('#pote1', e, 0.2).from('#pote2', e, cena.deixa('analogias', 3.9))
+    // "Arroz" cai no pote
+    .fromTo('#arroz', { opacity: 1, y: -560 }, { y: 0, duration: 0.6, ease: 'power2.in' }, f1 + 0.1)
+    // "Macarrão" cai; "Arroz" é empurrado para fora pela borda e some
+    .fromTo('#macarrao', { opacity: 1, y: -560 }, { y: 0, duration: 0.6, ease: 'power2.in' }, f2 + 0.1)
+    .set('#arroz', { opacity: 0 }, f2 + 0.6).set('#arroz-sai', { opacity: 1 }, f2 + 0.6)
+    .to('#arroz-sai', { x: 360, y: -330, rotation: 18, duration: 0.7, ease: 'power2.out' }, f2 + 0.6)
+    .to('#arroz-sai', { opacity: 0, duration: 0.4 }, Math.max(f2 + 1.0, SOME))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

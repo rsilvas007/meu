@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 11 · A vírgula</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .arq { font-family: 'JetBrains Mono', monospace; font-size: 28px; color: var(--mudo-claro); font-weight: 600; }
+  .bruto { position: relative; margin-top: 16px; background: var(--sup-claro); border: 2px solid var(--linha-clara); border-radius: 16px;
+           padding: 24px 32px; font-family: 'JetBrains Mono', monospace; font-size: 28px; line-height: 1.6; white-space: pre; height: 148px; }
+  .bruto .v { color: var(--vermelho); font-weight: 800; }
+  .bruto .q { background: var(--marca-texto); border-radius: 4px; }
+  #b2 { position: absolute; inset: 24px 32px; visibility: hidden; }
+  .grade { position: relative; margin-top: 48px; height: 236px; }
+  .cel { position: absolute; height: 92px; display: flex; align-items: center; padding: 0 18px; font-size: 28px; font-weight: 600;
+         border: 2px solid var(--linha-clara); background: var(--sup-claro); white-space: pre; overflow: hidden; }
+  .cab { top: 0; background: #DDE3EC; font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--txt-claro); }
+  .val { top: 90px; }
+  .mov { border-color: transparent; background: transparent; }
+  .sobra { border: 3px dashed var(--vermelho); color: var(--vermelho); }
+  .nota { position: absolute; left: 0; right: 0; top: 500px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .nota div { white-space: nowrap; font-size: 36px; font-weight: 800; font-stretch: 110%; padding: 22px 32px; border-radius: 16px; background: var(--sup-claro);
+              border: 2px solid var(--linha-clara); }
+  .nota .e { color: var(--vermelho); }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div class="seguro">
+    <div class="arq" id="arq">data/funcionarios.csv</div>
+    <div class="bruto" id="bruto"><span id="b1">id,nome_completo,cargo,departamento,salario_bruto,data_admissao,status
+1,  Ana Maria Silva  ,Analista de Dados,Tecnologia,R$ 5.800<span class="v" id="virg">,</span>00,12/03/2021,Ativo</span><span id="b2">id,nome_completo,cargo,departamento,salario_bruto,data_admissao,status
+1,  Ana Maria Silva  ,Analista de Dados,Tecnologia,<span class="q">"</span>R$ 5.800,00<span class="q">"</span>,12/03/2021,Ativo</span></div>
+    <div class="grade" id="grade"></div>
+    <div class="nota" id="nota">
+      <div id="n1">funcionarios.csv: <span class="e">colunas deslocadas</span></div>
+      <div id="n2">vendas.csv: <span class="e">dia da semana errado em 310 vendas</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Colunas da planilha (largura em px) e valores lidos certo
+  const COL = [['id', 70], ['nome_completo', 300], ['cargo', 290], ['departamento', 240], ['salario_bruto', 250], ['data_admissao', 250], ['status', 180]];
+  const CERTO = ['1', '  Ana Maria Silva  ', 'Analista de Dados', 'Tecnologia', 'R$ 5.800,00', '12/03/2021', 'Ativo'];
+  const g = document.getElementById('grade');
+  const xs = []; let x = 0;
+  COL.forEach(([nome, w]) => { xs.push(x); g.insertAdjacentHTML('beforeend', `<div class="cel cab" style="left:${x}px;width:${w}px">${nome}</div>`); x += w - 2; });
+  const XEXTRA = x;
+  // Células de valor: as quatro primeiras fixas; salário, data e status se movem
+  CERTO.forEach((v, i) => {
+    const w = COL[i][1];
+    g.insertAdjacentHTML('beforeend', `<div class="cel val" style="left:${xs[i]}px;width:${w}px"></div>`);
+    if (i < 4) g.lastElementChild.textContent = v;
+  });
+  const mk = (txt, i, extra = '') => { g.insertAdjacentHTML('beforeend', `<div class="cel val mov ${extra}" style="left:${xs[i]}px;width:${COL[i][1]}px">${txt}</div>`); return g.lastElementChild; };
+  const sal = mk('R$ 5.800,00', 4), dat = mk('12/03/2021', 5), sta = mk('Ativo', 6);
+  const sal2 = mk('R$ 5.800', 4), zero = mk('00', 4);
+  const sobra = mk('Ativo', 6, 'sobra'); sobra.style.width = '150px';
+
+  // Deixa: "A planilha de funcionários tinha as colunas deslocadas por causa de uma vírgula"
+  const cena = Cena({ id: 'cena-11', duracao: 16 });
+  const { tl } = cena;
+  const V = cena.deixa('virgula', 3.6), DIA = cena.deixa('dia', 6), TESTANDO = cena.deixa('testando', 12.8);
+  const e = { opacity: 0, y: 16, duration: 0.4, ease: 'power2.out' };
+  const desliza = { duration: 0.6, ease: 'power2.inOut' };
+  gsap.set([sal2, zero, sobra], { opacity: 0 });
+  tl.from('#arq', e, 0).from('#bruto', e, 0.15).from('.cab', { ...e, stagger: 0.05 }, 0.5)
+    .from([...document.querySelectorAll('.val:not(.mov)'), sal, dat, sta], { opacity: 0, duration: 0.3, stagger: 0.05 }, 0.9)
+    // A vírgula pisca em vermelho
+    .fromTo('#virg', { opacity: 1 }, { keyframes: { opacity: [1, 0, 1, 0, 1, 0, 1] }, duration: 1.2, ease: 'none' }, V - 0.4)
+    .from('#virg', { color: '#13203A', duration: 0.01 }, V - 0.4)
+    // "00" escorrega para data_admissao e o resto desliza uma casa
+    .set(sal, { opacity: 0 }, V + 0.8).set([sal2, zero], { opacity: 1 }, V + 0.8)
+    .to(zero, { x: xs[5] - xs[4], color: '#D21F2A', ...desliza }, V + 0.9)
+    .to(dat, { x: xs[6] - xs[5], ...desliza }, V + 0.9)
+    .to(sta, { x: XEXTRA - xs[6], opacity: 0, ...desliza }, V + 0.9)
+    .to(sobra, { x: XEXTRA - xs[6], ...desliza }, V + 0.9)
+    .to(sobra, { opacity: 1, duration: 0.3 }, V + 1.2)
+    .from('#n1', e, V + 1.6)
+    .from('#n2', e, DIA)
+    // "Só aparece testando." -> corta para a planilha corrigida (com aspas) e tudo volta ao lugar
+    .set('#b1', { visibility: 'hidden' }, TESTANDO + 0.6).set('#b2', { visibility: 'visible' }, TESTANDO + 0.6)
+    .to([zero, sobra, '#nota'], { opacity: 0, duration: 0.3 }, TESTANDO + 0.9)
+    .to(sal2, { opacity: 0, duration: 0.01 }, TESTANDO + 0.9).to(sal, { opacity: 1, duration: 0.3 }, TESTANDO + 0.9)
+    .to(dat, { x: 0, ...desliza }, TESTANDO + 0.9)
+    .to(sta, { x: 0, opacity: 1, ...desliza }, TESTANDO + 0.9)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

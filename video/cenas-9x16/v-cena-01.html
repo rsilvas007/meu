@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR" class="vertical">
+<head>
+<meta charset="utf-8">
+<title>9:16 · Cena 01 · O prompt</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos-9x16.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  /* Conteúdo só nos 2/3 de cima; o terço de baixo fica para a legenda */
+  .area { position: absolute; left: 96px; right: 96px; top: 96px; height: 1180px; }
+  .rotulo { font-size: 34px; font-weight: 700; color: var(--mudo-claro); }
+  .chat { margin-top: 28px; background: var(--sup-claro); border: 2px solid var(--linha-clara); border-radius: 28px; padding: 40px 40px 120px; position: relative; }
+  .prompt { font-size: 35px; font-weight: 500; line-height: 1.38; white-space: pre-wrap; min-height: 880px; }
+  .enviar { position: absolute; right: 32px; bottom: 28px; width: 76px; height: 76px; border-radius: 50%; background: var(--linha-clara); display: grid; place-items: center; }
+  .enviar svg { width: 36px; height: 36px; }
+  .tags { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px; }
+  .tag { font-size: 36px; font-weight: 700; font-stretch: 112%; color: var(--azul); padding: 14px 30px; border: 3px solid var(--azul); border-radius: 999px; }
+</style>
+</head>
+<body class="claro vertical">
+<div id="palco">
+  <div class="area">
+    <div class="rotulo" id="rotulo">Nova conversa</div>
+    <div class="chat" id="chat">
+      <div class="prompt"><span id="txt"></span><span class="cursor" id="cur"></span></div>
+      <div class="enviar" id="enviar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+    </div>
+    <div class="tags"><div class="tag" id="t1">lições</div><div class="tag" id="t2">exercícios</div><div class="tag" id="t3">correção automática</div></div>
+  </div>
+</div>
+<script>
+  const PROMPT = `Crie uma aplicação web chamada "Python na Prática: do Zero à Análise de Dados" para o GitHub Pages.
+
+Sou instrutor do SENAI. Alunos que nunca programaram. Foco em ANÁLISE DE DADOS, com situações reais: mercadinho, escritório e multinacional.
+
+- 8 níveis, cada um com UM mini-projeto real
+- Python no navegador com Pyodide
+- Correção automática e progresso salvo
+- Construa em etapas e me mostre cada uma`;
+  const cena = Cena({ id: 'v-cena-01', duracao: 14.6 });
+  const { tl } = cena;
+  const INICIO = 0.6, MIN = cena.deixa('minutos', 5.3);
+  const fim = cena.digitar(document.getElementById('txt'), PROMPT, INICIO, PROMPT.length / (MIN - INICIO));
+  cena.cursor(document.getElementById('cur'), INICIO, fim, 0.4);
+  const e = { opacity: 0, y: 20, duration: 0.4, ease: 'power2.out' };
+  tl.from('#rotulo', e, 0).from('#chat', e, 0.05)
+    .to('#enviar', { backgroundColor: '#0A4DA2', duration: 0.3 }, INICIO + 0.1)
+    .to('#enviar', { keyframes: { scale: [1, 0.9, 1] }, duration: 0.3, ease: 'none' }, MIN - 0.1)
+    .from('#t1', e, cena.deixa('licoes', 7.8)).from('#t2', e, cena.deixa('exercicios', 8.7)).from('#t3', e, cena.deixa('correcao', 9.7))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+1
+00:00:00,400 --> 00:00:03,870
+Eu criei uma plataforma inteira de
+Python para os meus alunos usando
+
+2
+00:00:03,900 --> 00:00:05,510
+inteligência artificial.
+
+3
+00:00:05,800 --> 00:00:08,390
+Em poucos minutos, a IA entregou tudo:
+
+4
+00:00:08,540 --> 00:00:11,810
+lições, exercícios,
+correção automática.
+
+5
+00:00:11,960 --> 00:00:13,210
+Parecia perfeito.
+
+6
+00:00:13,500 --> 00:00:14,670
+Até eu testar.
+
+7
+00:00:14,900 --> 00:00:19,350
+Trinta e cinco exercícios passavam sem
+o aluno escrever uma linha de código.
+
+8
+00:00:20,369 --> 00:00:24,179
+Eu sou professor no SENAI, e o
+meu desafio é sempre o mesmo:
+
+9
+00:00:24,529 --> 00:00:26,999
+o aluno chega sem
+nunca ter programado.
+
+10
+00:00:27,249 --> 00:00:30,759
+Eu queria um lugar onde ele praticasse
+Python com problemas de verdade.
+
+11
+00:00:31,169 --> 00:00:32,679
+O caixa de um mercadinho.
+
+12
+00:00:32,889 --> 00:00:34,699
+A planilha bagunçada do RH.
+
+13
+00:00:35,109 --> 00:00:38,159
+O relatório de uma empresa
+com filiais em três países.
+
+14
+00:00:38,549 --> 00:00:42,519
+E sem instalar nada, porque
+computador de laboratório é bloqueado.
+
+15
+00:00:43,395 --> 00:00:45,925
+O primeiro passo foi
+escrever um bom prompt.
+
+16
+00:00:46,255 --> 00:00:49,125
+E prompt bom é prompt específico.
+
+17
+00:00:49,155 --> 00:00:53,625
+Eu disse quem é o aluno, qual é o
+objetivo e quais tecnologias usar.
+
+18
+00:00:53,855 --> 00:00:56,985
+Pedi oito níveis, cada
+um com um projeto real.
+
+19
+00:00:57,275 --> 00:01:00,045
+Pedi que cada lição
+tivesse explicação curta,
+
+20
+00:01:00,075 --> 00:01:02,625
+exemplo, erro comum e exercícios.
+
+21
+00:01:02,915 --> 00:01:07,085
+Pedi correção automática, progresso
+salvo e que tudo rodasse no GitHub
+
+22
+00:01:07,115 --> 00:01:08,485
+Pages, de graça.
+
+23
+00:01:08,515 --> 00:01:12,365
+E o mais importante: pedi
+para construir em etapas,
+
+24
+00:01:12,395 --> 00:01:14,765
+me mostrando cada
+parte antes de seguir.
+
+25
+00:01:14,955 --> 00:01:18,305
+Quanto mais claro o
+pedido, menos a IA inventa.
+
+26
+00:01:19,142 --> 00:01:21,052
+A primeira versão ficou bonita.
+
+27
+00:01:21,202 --> 00:01:24,112
+Só que eu não confio em
+código que eu não testei.
+
+28
+00:01:24,322 --> 00:01:28,192
+Então pedi para a IA rodar cada
+um dos exercícios duas vezes:
+
+29
+00:01:28,542 --> 00:01:30,472
+uma com o código que o aluno recebe,
+
+30
+00:01:30,502 --> 00:01:32,192
+e outra com a solução.
+
+31
+00:01:33,722 --> 00:01:36,792
+O resultado: em trinta
+e cinco exercícios,
+
+32
+00:01:36,822 --> 00:01:39,232
+o código inicial já
+vinha com a resposta.
+
+33
+00:01:39,522 --> 00:01:42,892
+O aluno clicava em verificar
+e passava sem fazer nada.
+
+34
+00:01:44,722 --> 00:01:45,852
+E não parou aí.
+
+35
+00:01:46,122 --> 00:01:49,832
+A planilha de funcionários tinha as
+colunas deslocadas por causa de uma
+
+36
+00:01:49,862 --> 00:01:51,912
+vírgula.
+
+37
+00:01:51,942 --> 00:01:56,372
+E o dia da semana estava errado em
+todas as trezentas e dez vendas.
+
+38
+00:01:56,502 --> 00:01:58,592
+Nada disso aparece olhando a tela.
+
+39
+00:01:58,742 --> 00:02:00,252
+Só aparece testando.
+
+40
+00:02:02,153 --> 00:02:04,083
+Agora, vamos ver por dentro.
+
+41
+00:02:04,373 --> 00:02:08,883
+O segredo para rodar Python direto
+no navegador se chama Pyodide.
+
+42
+00:02:09,073 --> 00:02:12,123
+Ele é o próprio Python,
+convertido para WebAssembly,
+
+43
+00:02:12,173 --> 00:02:14,643
+um formato que qualquer
+navegador entende.
+
+44
+00:02:14,773 --> 00:02:18,263
+Pensa num food truck: em vez
+de o aluno ir até a cozinha,
+
+45
+00:02:18,293 --> 00:02:19,743
+a cozinha vai até ele.
+
+46
+00:02:19,973 --> 00:02:21,863
+O Python chega junto com a página,
+
+47
+00:02:21,893 --> 00:02:23,223
+sem instalar nada.
+
+48
+00:02:23,493 --> 00:02:25,643
+O conteúdo fica separado do código,
+
+49
+00:02:25,673 --> 00:02:26,943
+em arquivos de texto.
+
+50
+00:02:27,193 --> 00:02:29,183
+Cada exercício tem quatro partes:
+
+51
+00:02:29,213 --> 00:02:33,163
+o código inicial, as dicas,
+a solução e um teste.
+
+52
+00:02:33,553 --> 00:02:35,883
+O teste é Python puro, com assert.
+
+53
+00:02:36,153 --> 00:02:41,263
+Por exemplo: se o total da compra não
+der oitenta e sete reais e quarenta e
+
+54
+00:02:41,293 --> 00:02:43,243
+nove centavos, ele avisa
+o aluno o que conferir.
+
+55
+00:02:44,613 --> 00:02:46,563
+E cada execução começa do zero,
+
+56
+00:02:46,593 --> 00:02:50,143
+para que uma resposta antiga não
+faça o exercício passar por engano.
+
+57
+00:02:52,513 --> 00:02:55,803
+Depois veio a parte que faz
+o aluno aprender de verdade.
+
+58
+00:02:56,193 --> 00:02:58,263
+Eu pedi analogias do dia a dia,
+
+59
+00:02:58,293 --> 00:02:59,943
+do jeito que brasileiro entende.
+
+60
+00:03:00,333 --> 00:03:03,043
+Variável é o pote de
+mantimento com etiqueta:
+
+61
+00:03:03,353 --> 00:03:05,763
+se você despeja sal no pote do açúcar,
+
+62
+00:03:05,833 --> 00:03:06,743
+o açúcar some.
+
+63
+00:03:07,133 --> 00:03:10,363
+Cada lição ganhou um
+quadro de pode e não pode.
+
+64
+00:03:10,653 --> 00:03:13,403
+Quando o aluno erra,
+aparece um exemplo parecido,
+
+65
+00:03:13,433 --> 00:03:14,843
+que não entrega a resposta.
+
+66
+00:03:15,293 --> 00:03:17,483
+E quando ele acerta
+do jeito mais difícil,
+
+67
+00:03:17,733 --> 00:03:20,783
+a plataforma mostra uma solução
+de referência para comparar.
+
+68
+00:03:20,813 --> 00:03:24,403
+No visual, tirei a cara
+de site gerado por IA:
+
+69
+00:03:24,613 --> 00:03:26,643
+a trilha virou uma linha de produção,
+
+70
+00:03:26,673 --> 00:03:28,703
+com uma estação para cada nível.
+
+71
+00:03:29,697 --> 00:03:32,567
+Para publicar, juntei
+tudo em um arquivo só.
+
+72
+00:03:32,717 --> 00:03:35,227
+Subi no GitHub, ativei o GitHub Pages,
+
+73
+00:03:35,257 --> 00:03:39,947
+e pronto: um link que qualquer aluno
+abre no computador ou no celular.
+
+74
+00:03:40,037 --> 00:03:43,587
+Sem servidor, sem mensalidade,
+sem instalar nada.
+
+75
+00:03:43,877 --> 00:03:46,347
+São oito níveis e cem atividades,
+
+76
+00:03:46,377 --> 00:03:48,487
+todas conferidas automaticamente:
+
+77
+00:03:48,577 --> 00:03:52,127
+a solução passa, e o código
+inicial não passa sozinho.
+
+78
+00:03:53,036 --> 00:03:56,766
+A inteligência artificial acelerou
+semanas de trabalho para algumas
+
+79
+00:03:56,796 --> 00:03:57,596
+horas.
+
+80
+00:03:57,716 --> 00:04:00,386
+Mas quem garantiu a
+qualidade foi o teste.
+
+81
+00:04:00,956 --> 00:04:01,986
+A IA sugere.
+
+82
+00:04:02,096 --> 00:04:03,486
+O professor valida.
+
+83
+00:04:03,696 --> 00:04:05,006
+O link está na descrição.
+
+84
+00:04:05,356 --> 00:04:09,586
+Abre, faz o primeiro exercício e me
+conta até qual nível você chegou.

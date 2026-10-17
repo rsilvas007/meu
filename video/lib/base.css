@@ -1,0 +1,63 @@
+/* Identidade visual do vídeo "Python na Prática" — tokens iguais à plataforma */
+@font-face { font-family: 'Archivo'; font-style: normal; font-display: block; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(../fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-display: block; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(../fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: block; font-weight: 100 800;
+  src: url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: block; font-weight: 100 800;
+  src: url(../fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+:root {
+  --bg-escuro: #0B1424;
+  --bg-claro: #EEF1F5;
+  --sup-claro: #FFFFFF;
+  --sup-escuro: #111D33;
+  --txt-claro: #13203A;   /* texto sobre fundo claro */
+  --txt-escuro: #E8EDF5;  /* texto sobre fundo escuro */
+  --azul: #0A4DA2;
+  --azul-escuro: #5E9BFF;
+  --vermelho: #D21F2A;    /* só erro e o "35" */
+  --verde: #127A43;       /* só acerto */
+  --marca-texto: #FBE7A1;
+  --margem: 96px;
+  --linha-clara: #C9D2DF;
+  --linha-escura: #22324F;
+  --mudo-claro: #5A6B85;
+  --mudo-escuro: #8FA0BC;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased; }
+body.escuro { background: var(--bg-escuro); color: var(--txt-escuro); }
+body.claro  { background: var(--bg-claro);  color: var(--txt-claro); }
+
+#palco { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+/* Formato 9:16 (1080×1920) */
+html.vertical, html.vertical body, body.vertical #palco { width: 1080px; height: 1920px; }
+.seguro { position: absolute; inset: var(--margem); }
+
+.titulo { font-weight: 800; font-stretch: 118%; letter-spacing: -0.01em; line-height: 1.05; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 30px; line-height: 1.5; }
+.cursor { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: -0.18em; background: currentColor; margin-left: 2px; }
+.mt { background: linear-gradient(var(--marca-texto), var(--marca-texto)) no-repeat 0 0 / var(--mt, 0%) 100%; color: inherit; }
+
+/* Janela de editor / terminal (fundo escuro) */
+.janela { position: absolute; background: var(--sup-escuro); border: 2px solid var(--linha-escura); border-radius: 20px; overflow: hidden; }
+.janela .barra-j { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 2px solid var(--linha-escura);
+  font-family: 'JetBrains Mono', monospace; font-size: 24px; color: var(--mudo-escuro); }
+.janela .barra-j i { width: 14px; height: 14px; border-radius: 50%; background: var(--linha-escura); display: inline-block; }
+.janela .barra-j b { margin-left: 16px; font-weight: 500; }
+.janela .corpo { padding: 32px 40px; font-family: 'JetBrains Mono', monospace; font-size: 30px; line-height: 1.55; white-space: pre-wrap; color: var(--txt-escuro); }
+/* Realce de sintaxe discreto */
+.k { color: var(--azul-escuro); }          /* palavra-chave / chave JSON */
+.s { color: #E8C987; }                      /* string */
+.n { color: #9FC3FF; }                      /* número */
+.c { color: #6E809E; }                      /* comentário */
+.err { color: var(--vermelho); font-weight: 700; }
+.ok { background: var(--verde); color: #fff; border-radius: 8px; padding: 0 10px; }  /* acerto sobre fundo escuro */

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 19 · Demonstração do upload</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  /* Demonstração animada do upload (ilustrativa: não publica nem altera nenhum repositório) */
+  .selo { position: absolute; right: 0; top: 0; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: var(--mudo-claro);
+          border: 2px solid var(--linha-clara); border-radius: 999px; padding: 8px 22px; background: var(--sup-claro); }
+  .cam { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 600; color: var(--mudo-claro); }
+  .cam b { color: var(--txt-claro); }
+  .zona { position: absolute; left: 0; right: 0; top: 80px; height: 420px; border: 4px dashed var(--linha-clara); border-radius: 24px;
+          background: var(--sup-claro); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .zona p { font-size: 40px; font-weight: 700; font-stretch: 110%; color: var(--mudo-claro); }
+  .zona.ativa { border-color: var(--azul); }
+  .arq { display: flex; align-items: center; gap: 24px; padding: 26px 40px; border: 2px solid var(--linha-clara); border-radius: 16px; background: #fff;
+         font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 600; box-shadow: 0 12px 32px rgba(19, 32, 58, 0.12); }
+  .arq svg { width: 52px; height: 52px; }
+  .arq svg * { fill: none; stroke: var(--azul); stroke-width: 3; stroke-linejoin: round; }
+  #arq { position: absolute; left: 50%; top: 290px; z-index: 2; }
+  #ponteiro { position: absolute; width: 44px; height: 56px; z-index: 3; }
+  .commit { position: absolute; left: 0; right: 0; top: 540px; height: 248px; border: 2px solid var(--linha-clara); border-radius: 20px;
+            background: var(--sup-claro); padding: 32px 40px; }
+  .commit h3 { font-size: 34px; font-weight: 800; }
+  .msg { margin-top: 18px; height: 72px; border: 2px solid var(--linha-clara); border-radius: 12px; padding: 0 22px; margin-right: 360px; display: flex; align-items: center;
+         font-size: 30px; font-weight: 500; }
+  .btn { position: absolute; right: 40px; bottom: 30px; font-size: 32px; font-weight: 700; color: #fff; background: var(--azul); border-radius: 12px; padding: 18px 36px; }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div class="seguro">
+    <div class="cam" id="cam">repositório / <b>Adicionar arquivos</b></div>
+    <div class="selo" id="selo">DEMONSTRAÇÃO</div>
+    <div class="zona" id="zona"><p id="dica">Arraste os arquivos para cá</p></div>
+    <div class="arq" id="arq"><svg viewBox="0 0 52 52"><path d="M10 4h22l12 12v32H10z"/><path d="M32 4v12h12"/></svg>python-na-pratica.html</div>
+    <svg id="ponteiro" viewBox="0 0 44 56"><path d="M4 4v40l11-10 8 18 8-4-8-17h15z" fill="#13203A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div class="commit" id="commit">
+      <h3>Confirmar alterações</h3>
+      <div class="msg"><span id="msg"></span><span class="cursor" id="cur"></span></div>
+      <div class="btn" id="btn">Commit changes</div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "Para publicar, juntei tudo em um arquivo só. Subi no GitHub, ativei o GitHub Pages, e pronto"
+  const cena = Cena({ id: 'cena-19', duracao: 6.7 });
+  const { tl } = cena;
+  const SUBI = cena.deixa('subi', 3.2), PRONTO = cena.deixa('pronto', 6.1);
+  const fim = cena.digitar(document.getElementById('msg'), 'Publica a plataforma Python na Prática', SUBI + 0.2, 30);
+  cena.cursor(document.getElementById('cur'), SUBI + 0.2, fim, SUBI + 0.2, PRONTO - 0.4);
+  const e = { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' };
+  // ponteiro "segura" o arquivo e arrasta da esquerda até a área de upload
+  const P0 = { x: -40, y: 820 }, P1 = { x: 1010, y: 330 };
+  gsap.set("#ponteiro", { left: P0.x, top: P0.y });
+  gsap.set("#arq", { xPercent: -50 });
+  tl.from('#cam', e, 0).from('#selo', e, 0.1).from('#zona', e, 0.15)
+    .fromTo('#arq', { x: -1100, y: 400, rotation: -5, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 1.3, ease: 'power2.inOut' }, 0.5)
+    .to('#ponteiro', { left: P1.x, top: P1.y, duration: 1.3, ease: 'power2.inOut' }, 0.5)
+    .from('#ponteiro', { opacity: 0, duration: 0.2 }, 0.45)
+    .to('#zona', { borderColor: '#0A4DA2', duration: 0.2 }, 1.4)
+    .to('#dica', { opacity: 0, duration: 0.2 }, 1.6)
+    .to('#ponteiro', { opacity: 0, duration: 0.2 }, 2.0)
+    .from('#commit', e, SUBI - 0.2)
+    // clique em "Commit changes"
+    .to('#btn', { keyframes: { scale: [1, 0.93, 1] }, duration: 0.3, ease: 'none' }, PRONTO - 0.35)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

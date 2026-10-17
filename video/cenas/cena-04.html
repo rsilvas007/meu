@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 04 · Laboratório</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  #lab { position: absolute; inset: 0; transform-origin: 50% 58%; }
+  svg { width: 1920px; height: 1080px; display: block; }
+  .tr { fill: none; stroke: #13203A; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .sup { fill: #FFFFFF; stroke: #13203A; stroke-width: 5; stroke-linejoin: round; }
+  .fino { fill: none; stroke: #9AA7BA; stroke-width: 4; stroke-linecap: round; }
+  .tela { fill: #111D33; }
+  .cod1 { stroke: #5E9BFF; stroke-width: 6; stroke-linecap: round; }
+  .cod2 { stroke: #E8EDF5; stroke-width: 6; stroke-linecap: round; }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div id="lab">
+    <svg viewBox="0 0 1920 1080" id="svg">
+      <!-- luminárias -->
+      <g id="luzes">
+        <line class="fino" x1="420" y1="96" x2="700" y2="96"/>
+        <line class="fino" x1="820" y1="96" x2="1100" y2="96"/>
+        <line class="fino" x1="1220" y1="96" x2="1500" y2="96"/>
+      </g>
+      <!-- quadro branco -->
+      <g id="quadro">
+        <rect class="sup" x="650" y="150" width="620" height="240" rx="6"/>
+        <line class="tr" x1="690" y1="405" x2="1230" y2="405"/>
+        <path d="M700 210h180M700 255h300M730 300h220M730 345h140" stroke="#0A4DA2" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+      <!-- chão -->
+      <line id="chao" class="fino" x1="96" y1="900" x2="1824" y2="900"/>
+      <!-- fileira de trás -->
+      <g id="tras">
+        <rect class="sup" x="300" y="560" width="1320" height="26" rx="4"/>
+        <path class="tr" d="M330 586v124M1590 586v124"/>
+      </g>
+      <!-- fileira da frente -->
+      <g id="frente">
+        <rect class="sup" x="150" y="780" width="1620" height="32" rx="4"/>
+        <path class="tr" d="M190 812v88M1730 812v88M960 812v88"/>
+      </g>
+      <g id="monitores"></g>
+    </svg>
+  </div>
+</div>
+<script>
+  // Monitores: [x, y, largura, altura, linha do tampo]
+  const MON = [
+    [365, 425, 170, 112, 560], [685, 425, 170, 112, 560], [1065, 425, 170, 112, 560], [1385, 425, 170, 112, 560],
+    [250, 585, 280, 180, 780], [820, 585, 280, 180, 780], [1390, 585, 280, 180, 780],
+  ];
+  const ns = 'http://www.w3.org/2000/svg';
+  const g = document.getElementById('monitores');
+  MON.forEach(([x, y, w, h, tampo], i) => {
+    const s = w / 280, cx = x + w / 2;
+    const linhas = [[0.10, 0.22, 0.45, 'cod1'], [0.10, 0.40, 0.70, 'cod2'], [0.18, 0.58, 0.55, 'cod2'], [0.18, 0.76, 0.35, 'cod1']]
+      .map(([lx, ly, lw, c]) => `<line class="${c}" x1="${x + 18 + w * lx}" y1="${y + 14 + (h - 28) * ly}" x2="${x + 18 + w * lx + (w - 36) * lw}" y2="${y + 14 + (h - 28) * ly}" style="stroke-width:${6 * s}"/>`).join('');
+    const el = document.createElementNS(ns, 'g');
+    el.setAttribute('class', 'mon');
+    el.innerHTML = `
+      <path class="tr" d="M${cx} ${y + h} V${tampo}"/>
+      <path class="tr" d="M${cx - 40 * s} ${tampo - 1} H${cx + 40 * s}"/>
+      <rect class="sup" x="${x}" y="${y}" width="${w}" height="${h}" rx="${10 * s}"/>
+      <rect class="tela" x="${x + 12 * s}" y="${y + 12 * s}" width="${w - 24 * s}" height="${h - 24 * s}" rx="${4 * s}"/>
+      <g class="codigo" opacity="0">${linhas}</g>
+      ${tampo === 780 ? `<rect class="sup" x="${cx - 110}" y="${tampo - 22}" width="220" height="18" rx="5"/>` : ''}`;
+    g.appendChild(el);
+  });
+
+  // Deixa: "Eu sou professor no SENAI…" (início da cena)
+  const cena = Cena({ id: 'cena-04', duracao: 15 });
+  const { tl } = cena;
+  const PYTHON = cena.deixa('python', 8.4); // "…onde ele praticasse Python com problemas de verdade"
+
+  tl.from('#chao, #luzes line', { opacity: 0, duration: 0.4, ease: 'power2.out', stagger: 0.06 }, 0)
+    .from('#quadro', { opacity: 0, y: 16, duration: 0.45, ease: 'power2.out' }, 0.15)
+    .from('#tras', { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' }, 0.35)
+    .from('#frente', { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' }, 0.55)
+    .from('.mon', { opacity: 0, y: 18, duration: 0.4, ease: 'power2.out', stagger: 0.07 }, 0.6)
+    // Zoom lento de 100% a 108% durante a cena inteira
+    .fromTo('#lab', { scale: 1 }, { scale: 1.08, duration: cena.duracao, ease: 'none' }, 0)
+    // As telas acendem com código quando a voz fala em praticar Python
+    .to('.codigo', { opacity: 1, duration: 0.35, ease: 'power2.out', stagger: 0.12 }, PYTHON);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+$ python tests/validar_exercicios.py
+
+N0 proj0_passo1   ini=passa  JA_VEM_RESOLVIDO
+N0 proj0_passo2   ini=passa  JA_VEM_RESOLVIDO
+N1 desafio1       ini=passa  JA_VEM_RESOLVIDO
+N4 ex4_2_2        ini=passa  JA_VEM_RESOLVIDO
+N5 proj5_passo1   ini=passa  JA_VEM_RESOLVIDO
+...
+Total: 75 itens | 35 já vinham resolvidos

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 17 · Pode e não pode</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .quadro { position: absolute; left: 0; top: 60px; width: 1728px; height: 720px; overflow: hidden; border-radius: 20px; border: 2px solid var(--linha-clara); background: #fff; }
+  /* Recorte do print (coordenadas originais): x 0–660, y 735–1005 */
+  #print { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #print img { display: block; width: 1440px; }
+  .hl { position: absolute; border-radius: 8px; border: 3px solid; opacity: 0; }
+  .g { border-color: var(--verde); background: rgba(18, 122, 67, 0.10); }
+  .r { border-color: var(--vermelho); background: rgba(210, 31, 42, 0.08); }
+  #veu { position: absolute; inset: 0; background: rgba(238, 241, 245, 0.35); }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div class="seguro">
+    <div class="quadro" id="q"><div id="print"><img src="../assets/prints/07-analogia-pode-nao-pode.png" alt=""></div></div>
+  </div>
+</div>
+<script>
+  // Itens do quadro Pode / Não pode no print original (x, y, largura, altura)
+  const ITENS = [
+    ['g', 22, 785, 300, 30], ['g', 22, 815, 300, 50], ['g', 22, 864, 300, 50],
+    ['r', 340, 785, 296, 50], ['r', 340, 837, 296, 50], ['r', 340, 887, 296, 50], ['r', 340, 936, 296, 50],
+  ];
+  const S = 1728 / 664, X0 = 0, Y0 = 735;
+  const p = document.getElementById('print');
+  p.style.transform = `scale(${S}) translate(${-X0}px, ${-Y0}px)`;
+  p.insertAdjacentHTML('beforeend', '<div id="veu" style="width:1440px;height:1400px"></div>');
+  ITENS.forEach(([c, x, y, w, h]) => p.insertAdjacentHTML('beforeend', `<div class="hl ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`));
+
+  // Deixa: "Cada lição ganhou um quadro de pode e não pode"
+  const cena = Cena({ id: 'cena-17', duracao: 4.6 });
+  const { tl } = cena;
+  tl.fromTo('#q', { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 0)
+    .from('#veu', { opacity: 0, duration: 0.3 }, cena.deixa('pode', 1.9) - 0.4)
+    // coluna verde item por item, depois a vermelha
+    .to('.hl.g', { opacity: 1, duration: 0.25, stagger: 0.18, ease: 'power2.out' }, cena.deixa('pode', 1.9) - 0.3)
+    .to('.hl.r', { opacity: 1, duration: 0.25, stagger: 0.18, ease: 'power2.out' }, cena.deixa('naopode', 2.7))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

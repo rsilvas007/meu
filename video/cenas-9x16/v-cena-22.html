@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" class="vertical">
+<head>
+<meta charset="utf-8">
+<title>9:16 · Cena 22 · O link</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos-9x16.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .area { position: absolute; left: 96px; right: 96px; top: 96px; height: 1180px; display: flex; flex-direction: column; }
+  .rot { font-size: 36px; font-weight: 700; color: var(--mudo-claro); }
+  .link { margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 34px; line-height: 1.5; color: var(--azul); font-weight: 600; white-space: pre;
+          background: var(--sup-claro); border: 2px solid var(--linha-clara); border-radius: 16px; padding: 24px 28px; min-height: 206px; }
+  .qr { margin: 44px auto 0; width: 520px; height: 520px; background: #fff; border: 2px solid var(--linha-clara); border-radius: 24px; padding: 40px; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  h1 { margin-top: 48px; font-size: 64px; text-align: center; }
+</style>
+</head>
+<body class="claro vertical">
+<div id="palco">
+  <div class="area">
+    <div class="rot" id="rot">Link na descrição</div>
+    <div class="link"><span id="url"></span><span class="cursor" id="cur"></span></div>
+    <div class="qr" id="qr"><img src="../assets/qr-link.svg" alt=""></div>
+    <h1 class="titulo" id="nome">Professor<br>Rafael Pereira</h1>
+  </div>
+</div>
+<script>
+  const URL_ = 'iasenai1111-ux.github.io/\nBI_Autopilot/\npython-na-pratica.html';
+  const cena = Cena({ id: 'v-cena-22', duracao: 6.9 });
+  const { tl } = cena;
+  const fim = cena.digitar(document.getElementById('url'), URL_, 0.3, 45);
+  cena.cursor(document.getElementById('cur'), 0.3, fim, 0.2);
+  const e = { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' };
+  tl.from('#rot', e, 0.05)
+    .from('#qr', { opacity: 0, scale: 0.96, duration: 0.45, ease: 'power2.out' }, fim + 0.1)
+    .from('#nome', e, fim + 0.5)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

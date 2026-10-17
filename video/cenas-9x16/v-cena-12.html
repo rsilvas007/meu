@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR" class="vertical">
+<head>
+<meta charset="utf-8">
+<title>9:16 · Cena 12 · Pyodide</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos-9x16.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .area { position: absolute; left: 96px; right: 96px; top: 96px; height: 1180px; }
+  .rot { font-size: 36px; font-weight: 700; color: var(--mudo-claro); }
+  h1 { font-size: 120px; min-height: 130px; margin-top: 8px; }
+  .caixa { margin-top: 0; height: 196px; background: var(--sup-claro); border: 3px solid var(--linha-clara); border-radius: 24px; display: flex; align-items: center; gap: 32px; padding: 0 40px; }
+  .caixa svg { width: 88px; height: 88px; flex: none; }
+  .caixa svg * { fill: none; stroke: var(--azul); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .caixa b { display: block; font-size: 52px; font-weight: 800; font-stretch: 112%; }
+  .caixa small { font-size: 32px; font-weight: 600; color: var(--mudo-claro); }
+  .seta { height: 96px; display: grid; place-items: center; }
+  .seta svg { width: 40px; height: 80px; }
+  .seta path { fill: none; stroke: var(--azul); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; }
+  .diag { margin-top: 70px; }
+</style>
+</head>
+<body class="claro vertical">
+<div id="palco">
+  <div class="area">
+    <div class="rot" id="rot">Python no navegador</div>
+    <h1 class="titulo"><span id="tit"></span><span class="cursor" id="cur"></span></h1>
+    <div class="diag">
+      <div class="caixa" id="cx1"><svg viewBox="0 0 96 96"><rect x="8" y="14" width="80" height="68" rx="8"/><path d="M8 32h80M20 23h2M30 23h2M40 23h2"/></svg><div><b>Navegador</b><small>o que o aluno já tem</small></div></div>
+      <div class="seta"><svg viewBox="0 0 40 80"><path id="s1" d="M20 4v66M6 56l14 16 14-16"/></svg></div>
+      <div class="caixa" id="cx2"><svg viewBox="0 0 96 96"><rect x="14" y="14" width="68" height="68" rx="6"/><path d="M28 40l6 18 6-14 6 14 6-18M58 58l7-18 7 18M60 52h10"/></svg><div><b>WebAssembly</b><small>formato que ele entende</small></div></div>
+      <div class="seta"><svg viewBox="0 0 40 80"><path id="s2" d="M20 4v66M6 56l14 16 14-16"/></svg></div>
+      <div class="caixa" id="cx3"><svg viewBox="0 0 96 96"><path d="M30 30l-18 18 18 18M66 30l18 18-18 18M54 22L42 74"/></svg><div><b>Python</b><small>(Pyodide)</small></div></div>
+    </div>
+  </div>
+</div>
+<script>
+  const cena = Cena({ id: 'v-cena-12', duracao: 10.4 });
+  const { tl } = cena;
+  const PY = cena.deixa('pyodide', 3.5), WASM = cena.deixa('wasm', 6.9);
+  const fim = cena.digitar(document.getElementById('tit'), 'Pyodide', PY, 20);
+  cena.cursor(document.getElementById('cur'), PY, fim, PY - 0.3, fim + 1.5);
+  const e = { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' };
+  tl.from('#rot', e, 0.1)
+    .from('#cx1', e, cena.deixa('navegador', 2.2))
+    .to('#s1', { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, WASM - 0.4)
+    .from('#cx2', e, WASM)
+    .to('#s2', { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, WASM + 0.6)
+    .from('#cx3', e, WASM + 0.9)
+    .to('#cx1', { borderColor: '#0A4DA2', duration: 0.3 }, cena.deixa('entende', 8.7))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

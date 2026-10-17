@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 06 · Prompt específico</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .janela { left: 0; top: 0; width: 1728px; height: 888px; }
+  .corpo { font-size: 36px !important; line-height: 1.6 !important; padding: 40px 56px !important; }
+  .mt { border-radius: 4px; padding: 0 4px; margin: 0 -4px; }
+</style>
+</head>
+<body class="escuro">
+<div id="palco">
+  <div class="seguro">
+    <div class="janela" id="ed">
+      <div class="barra-j"><i></i><i></i><i></i><b>prompt.txt</b></div>
+      <div class="corpo" id="txt">Crie uma aplicação web chamada "Python na Prática:
+do Zero à Análise de Dados" para o <span class="mt" id="m-gh">GitHub Pages</span>.
+
+Sou instrutor do SENAI. Alunos que nunca programaram.
+Foco em ANÁLISE DE DADOS, com situações reais:
+mercadinho, escritório e multinacional.
+
+- <span class="mt" id="m-niv">8 níveis</span>, cada um com UM mini-projeto real
+- Python no navegador com <span class="mt" id="m-py">Pyodide</span>
+- Correção automática e progresso salvo
+- Construa <span class="mt" id="m-et">em etapas</span> e me mostre cada uma<span class="cursor" id="cur"></span></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "O primeiro passo foi escrever um bom prompt" (início do B3)
+  const cena = Cena({ id: 'cena-06', duracao: 27 });
+  const { tl } = cena;
+  const INICIO = 0.6;
+  // ~45 car/s para "Pyodide" já estar escrito quando a voz falar das tecnologias
+  const fim = cena.digitarRico(document.getElementById('txt'), INICIO, 45, document.getElementById('cur'));
+  cena.cursor(document.getElementById('cur'), INICIO, fim, 0.3);
+
+  // Marca-texto amarelo quando a voz fala de cada ponto
+  const marcar = (sel, t) => tl.to(sel, { '--mt': '100%', color: '#13203A', duration: 0.4, ease: 'power2.out' }, t);
+  tl.from('#ed', { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' }, 0);
+  marcar('#m-py', Math.max(fim - 1.2, cena.deixa('tecnologias', 8.8)));  // "…quais tecnologias usar"
+  marcar('#m-niv', cena.deixa('niveis', 10.7));                           // "Pedi oito níveis"
+  marcar('#m-gh', cena.deixa('github', 23.7));                            // "…no GitHub Pages"
+  marcar('#m-et', cena.deixa('importante', 25.3));                        // "E o mais importante…"
+  tl.to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

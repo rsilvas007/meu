@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 08 · A primeira versão</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .quadro { position: absolute; left: 0; top: 0; width: 1728px; height: 888px; overflow: hidden; border-radius: 20px;
+            border: 2px solid var(--linha-clara); background: #EEF1F5; }
+  /* Print em coordenadas originais (1440 px); a trilha está em x = 203 */
+  #print { position: absolute; left: 0; top: 0; width: 1440px; height: 1795px; transform-origin: 0 0; }
+  #print img { width: 1440px; display: block; }
+  #linha { position: absolute; left: 199px; top: 350px; width: 9px; height: 1340px; background: var(--azul); border-radius: 5px;
+           transform-origin: 50% 0; }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div class="seguro">
+    <div class="quadro" id="q">
+      <div id="print"><img src="../assets/prints/01-trilha.png" alt=""><div id="linha"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "A primeira versão ficou bonita" (início do B4)
+  const cena = Cena({ id: 'cena-08', duracao: 5.2 });
+  const { tl } = cena;
+  const D = cena.duracao;
+  // Recorte aproximado da trilha (escala 1,2), descendo enquanto a linha azul percorre as estações
+  const S = 1.2, X = -(150 * S) + 60;
+  tl.fromTo('#print', { scale: S * 1.05, x: X - 30, y: -(260 * S) },
+                      { scale: S, x: X, y: -(260 * S), duration: 0.6, ease: 'power2.out' }, 0)
+    .from('#q', { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0)
+    .to('#print', { y: -(1795 * S - 888 + 40), duration: D - 0.9, ease: 'power1.inOut' }, 0.7)
+    .fromTo('#linha', { scaleY: 0 }, { scaleY: 1, duration: D - 0.9, ease: 'power1.inOut' }, 0.7);
+</script>
+</body>
+</html>

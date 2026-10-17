@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR" class="vertical">
+<head>
+<meta charset="utf-8">
+<title>9:16 · Cena 03 · O 35</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos-9x16.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .centro { position: absolute; left: 96px; right: 96px; top: 96px; height: 1180px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #num { font-size: 520px; font-weight: 800; font-stretch: 125%; line-height: 0.9; font-variant-numeric: tabular-nums; color: var(--txt-escuro); }
+  #leg { margin-top: 40px; font-size: 56px; font-weight: 700; font-stretch: 112%; color: var(--mudo-escuro); line-height: 1.2; }
+</style>
+</head>
+<body class="escuro vertical">
+<div id="palco">
+  <div class="centro"><div id="num">0</div><div id="leg">exercícios já vinham<br>resolvidos</div></div>
+</div>
+<script>
+  const cena = Cena({ id: 'v-cena-03', duracao: 4.9 });
+  const { tl } = cena;
+  const SUBIDA = 0.15, DUR = 1.5, CHEGA = SUBIDA + DUR;
+  cena.contar(document.getElementById('num'), 0, 35, SUBIDA, DUR);
+  tl.from('#num', { opacity: 0, scale: 0.94, duration: 0.3, ease: 'power2.out' }, 0)
+    .to('#num', { color: '#D21F2A', duration: 0.12, ease: 'none' }, CHEGA)
+    .to('#num', { keyframes: { x: [0, -18, 16, -10, 6, 0] }, duration: 0.42, ease: 'none' }, CHEGA)
+    .from('#leg', { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' }, CHEGA + 0.5)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

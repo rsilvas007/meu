@@ -1,0 +1,5 @@
+# intermediários (recriáveis com os scripts de tools/)
+render/
+render-9x16/
+audio/*.wav
+tools/__pycache__/

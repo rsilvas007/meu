@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 05 · Problemas de verdade</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .cartoes { position: absolute; left: 0; right: 0; top: 40px; display: flex; gap: 48px; }
+  .cartao { flex: 1; height: 560px; background: var(--sup-claro); border: 2px solid var(--linha-clara); border-radius: 24px;
+            padding: 64px 48px; display: flex; flex-direction: column; }
+  .cartao svg { width: 170px; height: 170px; }
+  .cartao svg * { fill: none; stroke: var(--azul); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .cartao h2 { margin-top: auto; font-size: 50px; font-weight: 800; font-stretch: 115%; line-height: 1.08; }
+  .cartao p { margin-top: 18px; font-size: 32px; font-weight: 600; color: var(--mudo-claro); }
+  .faixa { position: absolute; left: 0; right: 0; top: 680px; height: 128px; border-radius: 24px; background: var(--sup-claro);
+           border: 2px solid var(--linha-clara); display: flex; align-items: center; gap: 32px; padding: 0 48px; }
+  .faixa svg { width: 64px; height: 64px; flex: none; }
+  .faixa svg * { fill: none; stroke: var(--azul); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .faixa span { font-size: 42px; font-weight: 800; font-stretch: 112%; }
+  .faixa em { font-style: normal; font-weight: 600; color: var(--mudo-claro); font-stretch: 100%; }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div class="seguro">
+    <div class="cartoes">
+      <div class="cartao" id="c1">
+        <svg viewBox="0 0 100 100"><path d="M16 46v40h68V46"/><path d="M12 16h76l4 18H8z"/><path d="M8 34c0 8 14 8 14 0 0 8 14 8 14 0 0 8 14 8 14 0 0 8 14 8 14 0 0 8 14 8 14 0 0 8 14 8 14 0"/><path d="M28 86V62h18v24"/><rect x="56" y="60" width="18" height="14"/></svg>
+        <h2>Mercadinho de bairro</h2>
+        <p>O caixa do dia</p>
+      </div>
+      <div class="cartao" id="c2">
+        <svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="4"/><path d="M14 32h72M14 50h72M14 68h72M38 14v72M62 14v72"/></svg>
+        <h2>Escritório</h2>
+        <p>A planilha bagunçada do RH</p>
+      </div>
+      <div class="cartao" id="c3">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><ellipse cx="50" cy="50" rx="15" ry="36"/><path d="M14 50h72M20 32h60M20 68h60"/></svg>
+        <h2>Multinacional</h2>
+        <p>Filiais em três países</p>
+      </div>
+    </div>
+    <div class="faixa" id="faixa">
+      <svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/></svg>
+      <span>Sem instalar nada <em>· computador de laboratório é bloqueado</em></span>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixas da voz (estimadas; ajustar com o áudio real)
+  const cena = Cena({ id: 'cena-05', duracao: 15 });
+  const DEIXA = {
+    mercadinho: 0.0,                   // "O caixa de um mercadinho."
+    rh: cena.deixa('rh', 1.9),         // "A planilha bagunçada do RH."
+    filiais: cena.deixa('filiais', 4), // "O relatório de uma empresa com filiais em três países."
+    instalar: cena.deixa('instalar', 8), // "E sem instalar nada…"
+  };
+  const { tl } = cena;
+  const entra = { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' };
+  tl.from('#c1', entra, DEIXA.mercadinho + 0.05)
+    .from('#c2', entra, DEIXA.rh)
+    .from('#c3', entra, DEIXA.filiais)
+    .from('#faixa', entra, DEIXA.instalar)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

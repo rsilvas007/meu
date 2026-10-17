@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 15 · O teste com assert</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  #ed { left: 0; top: 0; width: 1728px; height: 470px; }
+  #ed .corpo { padding: 28px 40px !important; line-height: 1.5 !important; }
+  .barra-j .btn { margin-left: auto; font-family: 'Archivo'; font-size: 26px; font-weight: 700; color: #fff; background: var(--azul);
+                  border-radius: 10px; padding: 8px 22px; }
+  #painel { left: 0; top: 500px; width: 1728px; height: 388px; background: var(--sup-claro); border-color: var(--linha-clara); }
+  #painel .barra-j { color: var(--mudo-claro); border-color: var(--linha-clara); }
+  #painel .barra-j code { margin-left: auto; font-size: 24px; color: var(--mudo-claro); }
+  .res { position: absolute; left: 40px; right: 40px; top: 96px; height: 250px; border-radius: 16px; padding: 36px 44px; display: flex; gap: 36px; align-items: flex-start; }
+  #quase { background: var(--marca-texto); border: 2px solid #E7C65A; color: var(--txt-claro); }
+  #certo { border: 2px solid var(--verde); background: #E6F2EB; color: var(--txt-claro); }
+  .res h4 { font-size: 48px; font-weight: 800; font-stretch: 112%; }
+  .res p { margin-top: 14px; font-size: 36px; font-weight: 600; }
+  .res svg { width: 96px; height: 96px; flex: none; }
+  #circ, #chk { fill: none; stroke: var(--verde); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  #circ { stroke-dasharray: 280; stroke-dashoffset: 280; }
+  #chk { stroke-dasharray: 70; stroke-dashoffset: 70; }
+  .tri { fill: none; stroke: #13203A; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+</style>
+</head>
+<body class="escuro">
+<div id="palco">
+  <div class="seguro">
+    <div class="janela" id="ed">
+      <div class="barra-j"><i></i><i></i><i></i><b>projeto, passo 1</b><span class="btn" id="btn">Verificar</span></div>
+      <div class="corpo"><span id="v">arroz = <span class="n">26.90</span>
+feijao = <span class="n">8.90</span>
+oleo = <span class="n">6.99</span>
+</span>
+<span id="l1">total_bruto = arroz + feijao + oleo      <span class="c"># errado: deu 42.79</span></span>
+<span id="l2">total_bruto = (arroz * <span class="n">2</span>) + (feijao * <span class="n">3</span>) + oleo   <span class="c"># certo: 87.49</span></span><span class="cursor" id="cur"></span></div>
+    </div>
+    <div class="janela" id="painel">
+      <div class="barra-j">Correção<code id="teste">assert abs(total_bruto - 87.49) &lt; 0.01</code></div>
+      <div class="res" id="quase">
+        <svg viewBox="0 0 96 96"><path class="tri" d="M48 10l40 74H8z"/><path class="tri" d="M48 38v22M48 70v2"/></svg>
+        <div><h4>Quase lá</h4><p>O total_bruto esperado é 87.49, mas deu 42.79</p></div>
+      </div>
+      <div class="res" id="certo">
+        <svg viewBox="0 0 96 96"><circle id="circ" cx="48" cy="48" r="42" transform="rotate(-90 48 48)"/><path id="chk" d="M28 50l14 14 27-30"/></svg>
+        <div><h4>Resposta correta</h4><p>total_bruto = 87.49</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "O teste é Python puro, com assert. Por exemplo: se o total da compra não der 87,49…"
+  const cena = Cena({ id: 'cena-15', duracao: 19 });
+  const { tl } = cena;
+  const cur = document.getElementById('cur');
+  const EX = cena.deixa('exemplo', 2.8), AVISA = cena.deixa('avisa', 7.9), ZERO = cena.deixa('zero', 11.2);
+  // Variáveis, depois a linha errada, depois a certa (cada uma digitada)
+  const f1 = cena.digitarRico(document.getElementById('v'), 0.5, 35, cur);
+  const f2 = cena.digitarRico(document.getElementById('l1'), EX, 22, cur);
+  const f3 = cena.digitarRico(document.getElementById('l2'), ZERO, 30, cur);
+  cena.cursor(cur, 0.5, f3, 0.3);
+  // o cursor precisa estar no fim do trecho mais recente
+  cena.desenhar((t) => { const alvo = t >= ZERO ? 'l2' : t >= EX ? 'l1' : 'v'; const el = document.getElementById(alvo);
+    if (!el.contains(cur) && !(alvo === 'v' && t < 0.5)) el.appendChild(cur); });
+  const clique = (t) => tl.to('#btn', { keyframes: { scale: [1, 0.92, 1] }, duration: 0.25, ease: 'none' }, t);
+  gsap.set('#certo', { opacity: 0 });
+  tl.from('#ed', { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' }, 0)
+    .from('#painel', { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' }, 0.2)
+    .from('#teste', { opacity: 0, duration: 0.4 }, 1.4);           // "…com assert"
+  clique(AVISA - 0.5);
+  // Quadro amarelo desliza quando a voz diz que ele avisa o aluno
+  tl.from('#quase', { opacity: 0, y: 30, duration: 0.45, ease: 'power2.out' }, AVISA);
+  clique(f3 + 0.5);
+  tl.to('#quase', { opacity: 0, duration: 0.25 }, f3 + 0.75)
+    .to('#certo', { opacity: 1, duration: 0.3 }, f3 + 0.85)
+    .to('#circ', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, f3 + 0.95)
+    .to('#chk', { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, f3 + 1.35)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

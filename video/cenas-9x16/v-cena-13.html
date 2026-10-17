@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR" class="vertical">
+<head>
+<meta charset="utf-8">
+<title>9:16 · Cena 13 · Food truck</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos-9x16.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .tr { fill: none; stroke: #13203A; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .sup { fill: #fff; stroke: #13203A; stroke-width: 6; stroke-linejoin: round; }
+  .az { fill: #0A4DA2; }
+</style>
+</head>
+<body class="claro vertical">
+<div id="palco">
+  <svg viewBox="0 0 1080 1920">
+    <!-- notebook do aluno (em cima) -->
+    <g id="note">
+      <rect class="sup" x="200" y="150" width="680" height="430" rx="18"/>
+      <rect id="tela" x="230" y="180" width="620" height="370" rx="6" fill="#111D33"/>
+      <g id="cod" opacity="0">
+        <path d="M270 240h140" stroke="#5E9BFF" stroke-width="14" stroke-linecap="round"/>
+        <path d="M270 300h360M305 360h260M305 420h300" stroke="#E8EDF5" stroke-width="14" stroke-linecap="round"/>
+        <path d="M270 480h110" stroke="#5E9BFF" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <path class="sup" d="M130 580h820l-36 48H166z"/>
+      <text x="540" y="700" text-anchor="middle" style="font: 700 38px Archivo; fill: #5A6B85">navegador do aluno</text>
+    </g>
+    <line id="chao" x1="96" y1="1218" x2="984" y2="1218" stroke="#9AA7BA" stroke-width="4" stroke-linecap="round"/>
+    <!-- food truck (a "cozinha": o Python) -->
+    <g id="truck"><g transform="translate(60 440) scale(0.95)">
+      <rect class="sup" x="140" y="430" width="560" height="320" rx="18"/>
+      <path class="sup" d="M700 520h150l70 110v120H700z"/>
+      <path class="tr" d="M720 540h110l50 80H720z"/>
+      <rect x="190" y="480" width="330" height="140" rx="8" class="sup"/>
+      <path class="az" d="M180 470h350v28H180z"/>
+      <path class="tr" d="M190 498c27 0 27 20 55 20s27-20 55-20 27 20 55 20 27-20 55-20 27 20 55 20 27-20 55-20"/>
+      <text x="355" y="590" text-anchor="middle" style="font: 800 54px Archivo; font-stretch: 115%; fill: #0A4DA2">Python</text>
+      <circle class="sup" cx="290" cy="760" r="56"/><circle class="tr" cx="290" cy="760" r="18"/>
+      <circle class="sup" cx="790" cy="760" r="56"/><circle class="tr" cx="790" cy="760" r="18"/>
+    </g></g>
+  </svg>
+</div>
+<script>
+  const cena = Cena({ id: 'v-cena-13', duracao: 5.4 });
+  const { tl } = cena;
+  const COZ = cena.deixa('cozinha', 3.7);
+  tl.from('#chao', { opacity: 0, duration: 0.3 }, 0)
+    .from('#note', { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' }, 0.05)
+    .fromTo('#truck', { x: -1000 }, { x: 0, duration: 2.4, ease: 'power2.out' }, Math.max(0.1, cena.deixa('emvez', 1.7) - 1.2))
+    .to('#tela', { fill: '#0B1424', duration: 0.2 }, COZ)
+    .to('#cod', { opacity: 1, duration: 0.45, ease: 'power2.out' }, COZ + 0.1)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

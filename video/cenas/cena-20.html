@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 20 · No ar</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .note { position: absolute; left: 60px; top: 0; width: 1040px; }
+  .note .tampa { background: #13203A; border-radius: 22px 22px 0 0; padding: 18px 18px 0; }
+  .note .tela { height: 600px; overflow: hidden; background: #fff; }
+  .note img { width: 1004px; display: block; }
+  .note .base { height: 26px; margin: 0 -60px; background: #C9D2DF; border-radius: 0 0 22px 22px; }
+  .cel { position: absolute; left: 1220px; top: 0; width: 340px; height: 680px; background: #13203A; border-radius: 48px; padding: 16px; }
+  .cel .tela { width: 100%; height: 100%; overflow: hidden; border-radius: 34px; background: #fff; }
+  .cel img { width: 308px; display: block; }
+  .rodape { position: absolute; left: 0; right: 0; top: 730px; display: flex; align-items: center; gap: 56px; }
+  .num { font-size: 120px; font-weight: 800; font-stretch: 120%; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num small { font-size: 40px; font-weight: 700; font-stretch: 110%; color: var(--mudo-claro); margin-left: 12px; }
+  .term { margin-left: auto; background: var(--sup-escuro); border-radius: 16px; padding: 22px 32px; font-family: 'JetBrains Mono', monospace;
+          font-size: 28px; line-height: 1.5; color: var(--txt-escuro); white-space: pre; }
+</style>
+</head>
+<body class="claro">
+<div id="palco">
+  <div class="seguro">
+    <div class="note" id="note"><div class="tampa"><div class="tela"><img src="../assets/prints/02-licao-correcao.png" alt=""></div></div><div class="base"></div></div>
+    <div class="cel" id="cel"><div class="tela"><img src="../assets/prints/06-celular.png" alt=""></div></div>
+    <div class="rodape">
+      <div class="num" id="niv">8<small>níveis</small></div>
+      <div class="num" id="ativ"><span id="cem">0</span><small>atividades</small></div>
+      <div class="term" id="term"><span style="color:#6E809E">$ python tests/validar_exercicios.py</span>
+<span id="ok"><span class="ok">100 itens conferidos, 0 com problema.</span></span></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "Um link que qualquer aluno abre no computador ou no celular"
+  const cena = Cena({ id: 'cena-20', duracao: 16.6 });
+  const { tl } = cena;
+  const CEM = cena.deixa('cem', 8.2), SOL = cena.deixa('solucao', 12.3);
+  // Contador 0 -> 100 atividades
+  cena.contar(document.getElementById('cem'), 0, 100, CEM - 0.2, 1.5);
+  const e = { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' };
+  tl.from('#note', e, 0.05)
+    .from('#cel', e, cena.deixa('celular', 2.9))
+    .from('#niv', e, cena.deixa('oito', 7.6))
+    .from('#ativ', { opacity: 0, duration: 0.3 }, CEM - 0.3)
+    // termina com a linha do C2b: a solução passa, o código inicial não passa sozinho
+    .from('#term', e, SOL - 0.6)
+    .from('#ok', { opacity: 0, duration: 0.3 }, SOL + 0.2)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

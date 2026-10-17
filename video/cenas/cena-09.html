@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 09 · Rodar duas vezes</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .janela { left: 0; top: 0; width: 1728px; height: 888px; }
+  .cols { position: absolute; left: 40px; right: 40px; top: 240px; display: grid; grid-template-columns: 1fr 120px 1fr; align-items: stretch; }
+  .col { border: 2px solid var(--linha-escura); border-radius: 16px; padding: 36px 40px; background: #0E1830; }
+  .col h3 { font-size: 40px; font-weight: 800; font-stretch: 112%; color: var(--txt-escuro); }
+  .col code { display: block; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 30px; line-height: 1.5; color: var(--txt-escuro); white-space: pre-wrap; }
+  .col p { margin-top: 28px; font-size: 30px; font-weight: 600; color: var(--mudo-escuro); }
+  .seta { display: grid; place-items: center; }
+  .seta svg { width: 90px; height: 40px; }
+  .seta path { fill: none; stroke: var(--azul-escuro); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; }
+</style>
+</head>
+<body class="escuro">
+<div id="palco">
+  <div class="seguro">
+    <div class="janela" id="term">
+      <div class="barra-j"><i></i><i></i><i></i><b>terminal</b></div>
+      <div class="corpo"><span class="c">$ </span><span id="cmd"></span><span class="cursor" id="cur"></span></div>
+      <div class="cols">
+        <div class="col" id="c1"><h3>código inicial</h3><code>total_bruto = ____</code><p>o que o aluno recebe: deve falhar</p></div>
+        <div class="seta"><svg viewBox="0 0 90 40"><path id="seta" d="M4 20h78M66 6l16 14-16 14"/></svg></div>
+        <div class="col" id="c2"><h3>solução</h3><code>total_bruto = (arroz * 2)
+  + (feijao * 3) + oleo</code><p>a resposta certa: deve passar</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "Então pedi para a IA rodar cada um dos exercícios duas vezes"
+  const cena = Cena({ id: 'cena-09', duracao: 9.4 });
+  const { tl } = cena;
+  const fim = cena.digitar(document.getElementById('cmd'), 'python tests/validar_exercicios.py', 0.5, 35);
+  cena.cursor(document.getElementById('cur'), 0.5, fim, 0.3);
+  const UMA = cena.deixa('uma', 4.4), OUTRA = cena.deixa('outra', 6.8);
+  tl.from('#term', { opacity: 0, y: 24, duration: 0.45, ease: 'power2.out' }, 0)
+    .from('#c1', { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' }, UMA)
+    .to('#seta', { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, OUTRA - 0.35)
+    .from('#c2', { opacity: 0, y: 20, duration: 0.45, ease: 'power2.out' }, OUTRA)
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>

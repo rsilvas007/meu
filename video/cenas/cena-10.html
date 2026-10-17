@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 10 · Já vinham resolvidos</title>
+<link rel="stylesheet" href="../lib/base.css">
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/tempos.js"></script>
+<script src="../lib/cena.js"></script>
+<style>
+  .janela { left: 0; top: 0; width: 1728px; height: 888px; }
+  .corpo { font-size: 34px !important; line-height: 1.62 !important; }
+  .l { display: block; }
+  #marca { position: absolute; border: 4px solid var(--azul-escuro); border-radius: 10px; pointer-events: none; }
+</style>
+</head>
+<body class="escuro">
+<div id="palco">
+  <div class="seguro">
+    <div class="janela">
+      <div class="barra-j"><i></i><i></i><i></i><b>terminal</b></div>
+      <div class="corpo" id="saida"><span class="l"><span class="c">$ </span>python tests/validar_exercicios.py</span><span class="l">&nbsp;</span><span class="l r">N0 proj0_passo1   <span class="ini">ini=passa</span>  <span class="err">JA_VEM_RESOLVIDO</span></span><span class="l r">N0 proj0_passo2   <span class="ini">ini=passa</span>  <span class="err">JA_VEM_RESOLVIDO</span></span><span class="l r">N1 desafio1       <span class="ini">ini=passa</span>  <span class="err">JA_VEM_RESOLVIDO</span></span><span class="l r">N4 ex4_2_2        <span class="ini">ini=passa</span>  <span class="err">JA_VEM_RESOLVIDO</span></span><span class="l r">N5 proj5_passo1   <span class="ini">ini=passa</span>  <span class="err">JA_VEM_RESOLVIDO</span></span><span class="l r">...</span><span class="l">&nbsp;</span><span class="l" id="total">Total: 75 itens | <span class="err">35 já vinham resolvidos</span></span></div>
+      <div id="marca"></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Deixa: "O resultado: em trinta e cinco exercícios, o código inicial já vinha com a resposta"
+  const cena = Cena({ id: 'cena-10', duracao: 12.4 });
+  const { tl } = cena;
+  const T35 = cena.deixa('35', 1.4);
+  // Contorno na coluna ini=passa: o código inicial já passava
+  // (medido a cada quadro, depois que as fontes carregaram; offset* ignora os transforms do GSAP)
+  cena.desenhar(() => {
+    const ini = [...document.querySelectorAll('.ini')], j = document.querySelector('.janela');
+    const pos = (el) => { let x = 0, y = 0; for (let e = el; e && e !== j; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; };
+    const [x0, y0] = pos(ini[0]), [, y1] = pos(ini[ini.length - 1]);
+    Object.assign(document.getElementById('marca').style, { left: x0 - 12 + 'px', top: y0 - 4 + 'px',
+      width: ini[0].offsetWidth + 24 + 'px', height: y1 - y0 + ini[0].offsetHeight + 8 + 'px' });
+  });
+
+  tl.from('.r', { opacity: 0, x: -12, duration: 0.25, ease: 'power2.out', stagger: 0.14 }, T35)
+    .from('#total', { opacity: 0, y: 10, duration: 0.35, ease: 'power2.out' }, T35 + 1.3)
+    .from('#marca', { opacity: 0, scale: 1.04, duration: 0.35, ease: 'power2.out' }, cena.deixa('verificar', 6))
+    .to({}, { duration: cena.duracao }, 0);
+</script>
+</body>
+</html>
